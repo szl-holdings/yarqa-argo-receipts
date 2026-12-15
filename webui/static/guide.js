@@ -15,15 +15,15 @@ const CAP = {
     REAL: "Each column is one dive of a single ocean robot (Argo float). Teal points passed the official quality checks; red points failed and are never used.",
     QUERY: "Pick a question. If no checked reading matches it exactly, every method says it abstains instead of guessing.",
     LOOP: "The whole run as one loop: look at the data, score it, check it, decide, write a receipt, then replay it.",
-    RECEIPT: "Seven steps run in order. Each one writes a fingerprint (hash) of its output so a change anywhere shows up.",
+    RECEIPT: "Seven steps run in order. Each one writes a fingerprint (hash) of its output, so a replay can check whether those recorded outputs still match.",
     LANES: "Five ways of finding the answer, side by side, so you can see which ones agree.",
     LINEAGE: "Where the selected number came from: the file, the dive and the depth level.",
     CHECK: "The scoring code is checked against a second, independent calculation. They should agree almost exactly.",
     MEASURED: "How each method did on the questions that were written down before anything ran.",
-    VERIFY: "The receipt is a fingerprint of the whole run. Clean replay should match it; Tamper test changes data and should be caught.",
-    LIVE: "A separate, newer lane: public tide and ocean sources fetched live, each with a licence decision.",
-    COMPARE: "Tide curves from three places, overlaid by shape. Different dates and datums are labelled, not hidden.",
-    "REVISION WATCH": "We fetch the same time window again and check whether the source quietly changed its numbers.",
+    VERIFY: "The receipt holds fingerprints of the recorded outputs. Clean replay should match them; Tamper test changes the bundle and should be caught.",
+    LIVE: "A separate, newer part of the demo downloads public tide and ocean data. Each source has a rule about whether its values can be shared.",
+    COMPARE: "Tide curves from three places are drawn together to compare their shapes. Different dates and different reference levels for sea height are labelled, not hidden.",
+    "REVISION WATCH": "We download data for the same time period again and check whether the source has changed its numbers without saying so.",
   },
   investor: {
     REAL: "Real public data (Argo GDAC, delayed-mode). Only quality-passed levels are admitted; the rejected ones stay visible.",
@@ -31,7 +31,7 @@ const CAP = {
     LOOP: "The audit loop: every state shown here is read from the recorded receipt or from a live check on this server.",
     RECEIPT: "Reproducibility: re-running the seven stages on a pinned environment gives the same output hashes.",
     LANES: "Baselines (exact lookup, BM25) next to the YARQA-ATTN kernel, so results are compared, not asserted.",
-    LINEAGE: "Provenance per value: any number on screen traces to its source file and level.",
+    LINEAGE: "Provenance for each selected Argo answer: the value traces to its source file, profile and depth level.",
     CHECK: "Correctness check of the kernel against an independent NumPy reference.",
     MEASURED: "Measured on 13 fixed queries. The weaker multi-canal results are reported, not hidden.",
     VERIFY: "Tamper evidence: a clean replay matches; a modified bundle is rejected.",
@@ -61,7 +61,7 @@ const TOURS = {
     ["QUERY", "2 · Ask a question", "We'll ask Q01. Watch every method answer, or abstain when the data isn't there.", "q01"],
     ["LANES", "3 · Methods side by side", "Each column is a different way of finding the answer. Same rule for all: exact match or abstain."],
     ["LINEAGE", "4 · Where it came from", "The answer traces back to the original file, the dive and the depth level."],
-    ["VERIFY", "5 · Check the receipt", "We'll run Clean replay: the whole run again from scratch. The fingerprint should match.", "replay"],
+    ["VERIFY", "5 · Check the receipt", "We'll run Clean replay: the recorded run is checked again from scratch. The fingerprint should match.", "replay"],
     ["LIVE", "6 · Live, with licence rules", "A newer lane fetches public tide and ocean data live. Sources that don't allow sharing show only where the data came from."],
   ],
   investor: [
@@ -97,7 +97,7 @@ function modeBody() {
   const shaShort = sha ? sha.slice(0, 8) + "…" + sha.slice(-4) : "—";
   if (G.mode === "investor") return '<div class="g-cols">'
     + '<div><h3>What it is</h3><p>A bounded research prototype that runs on an ordinary CPU. It takes real public ocean data (one Argo float, five profiles), keeps only quality-passed readings, answers a fixed set of questions, and writes a receipt anyone can replay.</p></div>'
-    + '<div><h3>Why it matters</h3><p>Data and research teams increasingly need to show where a number came from and that nobody changed it. Here that is checkable in about a minute: provenance per value, honest abstention, and a receipt that replays to the same fingerprint.</p></div>'
+    + '<div><h3>Why it matters</h3><p>Research teams may need to show where a number came from and to check whether recorded outputs still match their receipt. Here that is checkable in about a minute: provenance for each answer, honest abstention, and a receipt that replays to the same fingerprint.</p></div>'
     + '<div><h3>What is shown on this run</h3><ul>'
     + '<li>Same fingerprint on replay: <code>' + esc(shaShort) + '</code> (Python ' + esc(v.python || "") + ', CPU torch ' + esc(v.torch || "") + ')</li>'
     + '<li>A tampered bundle is rejected (try Tamper test below)</li>'
@@ -117,7 +117,7 @@ function modeBody() {
   return '<div class="g-cols">'
     + '<div><h3>1 · Real data</h3><p>An ocean robot (an Argo float) dives and measures temperature, salt and pressure. We use five of its dives: ' + esc(at.levels ?? "—") + ' readings, of which ' + esc(at.admitted ?? "—") + ' pass the official quality checks.</p></div>'
     + '<div><h3>2 · Answer or abstain</h3><p>We ask ' + esc(m?.queries?.length ?? "—") + ' questions written down in advance. Some have an answer; some deliberately don\'t, and the right move there is to say "I don\'t know".</p></div>'
-    + '<div><h3>3 · A receipt</h3><p>The run ends with a fingerprint (<code>' + esc(shaShort) + '</code>). Run it again and you get the same one; change anything and it no longer matches.</p></div>'
+    + '<div><h3>3 · A receipt</h3><p>The run ends with a fingerprint (<code>' + esc(shaShort) + '</code>). Replaying the same inputs with the same recorded software setup should give the same fingerprint, and the separate tamper test checks that a modified bundle is rejected.</p></div>'
     + '<div><h3>Words used here</h3><ul><li><b>abstain</b>: refuse to answer rather than guess</li><li><b>hash</b>: a fingerprint of data</li><li><b>provenance</b>: where a value came from</li><li><b>live lane</b>: newer, separate public data feeds</li></ul></div></div>';
 }
 
