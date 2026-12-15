@@ -41,9 +41,10 @@ async function search(q) {
   q = (q || "").trim(); if (!q) return;
   $("q").value = q; S.query = fixedFor(q);
   document.querySelectorAll(".qchip").forEach((b) => b.classList.toggle("on", b.dataset.q === q));
-  let r;
+  let r; $("go").disabled = true; $("answers").setAttribute("aria-busy", "true");
   try { r = await j("/api/search?q=" + encodeURIComponent(q)); }
-  catch (e) { $("answers").innerHTML = `<div class="ans abs"><span class="l">error</span><span class="v">${esc(e.message)}</span></div>`; return; }
+  catch (e) { $("go").disabled = false; $("answers").setAttribute("aria-busy", "false"); $("answers").innerHTML = `<div class="ans abs"><span class="l">error</span><span class="v">${esc(e.message)}</span></div>`; return; }
+  $("go").disabled = false; $("answers").setAttribute("aria-busy", "false");
   S.last = r;
   Object.values(r.lanes).flat().forEach((h) => (S.docs[h.doc_id] = h.provenance));
   renderAnswers(r); renderLanes(r); renderCross(r);
@@ -316,7 +317,7 @@ async function boot() {
   await mountExtensions();
   $("go").onclick = () => search($("q").value); $("q").onkeydown = (e) => { if (e.key === "Enter") search($("q").value); };
   $("live").onclick = runLive; $("closeLoop").onclick = closeLoop; $("replay").onclick = doReplay; $("tamper").onclick = doTamper;
-  $("view").onclick = async () => { const pre = $("rjson"); if (!pre.hidden) { pre.hidden = true; return; } pre.textContent = JSON.stringify(await j("/api/receipt"), null, 1); pre.hidden = false; };
+  $("view").onclick = async () => { const pre = $("rjson"); if (!pre.hidden) { pre.hidden = true; $("view").setAttribute("aria-expanded", "false"); return; } try { pre.textContent = JSON.stringify(await j("/api/receipt"), null, 1); } catch (e) { pre.textContent = "Could not load the receipt: " + e.message; } pre.hidden = false; $("view").setAttribute("aria-expanded", "true"); };
   if (PARAMS.get("q")) await search(PARAMS.get("q"));
   if (PARAMS.get("select")) select(PARAMS.get("select"));
   if (PARAMS.has("replay")) await doReplay();

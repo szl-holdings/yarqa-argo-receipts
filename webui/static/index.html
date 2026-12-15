@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <title>Argo receipts · YARQA-ATTN CPU research prototype · SZL Holdings</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bounded CPU research prototype: real Argo ocean data, quality-gated, with provenance, honest abstention and a replayable receipt.">
 <link rel="icon" href="/static/brand/szl-orbit-holo.svg">
 <link rel="stylesheet" href="/static/brand/szl-tokens.css">
 <link rel="stylesheet" href="/static/holo.css">
 <script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
 </head>
 <body>
+<a class="skip" href="#guide">Skip to the guided start</a>
 <div class="scan" aria-hidden="true"></div>
 <header class="top">
   <img src="/static/brand/szl-orbit-holo.svg" alt="SZL Holdings" class="logo">
@@ -22,20 +24,34 @@
 <div class="scope" id="scope">Bounded CPU research prototype.</div>
 
 <main>
+<section class="panel guide" id="guide" aria-labelledby="gTitle">
+  <div class="panel-h"><span class="tag">START HERE</span><h2 id="gTitle">This page in under a minute</h2>
+    <div class="right"><button class="primary" id="gTour">Take the guided tour</button><button class="ghost" id="gHide" aria-expanded="true" aria-controls="gInner">hide guide</button></div></div>
+  <div id="gInner">
+    <p class="g-lede">We take real ocean measurements from one public Argo float, keep only the readings that pass the official quality checks, answer a fixed set of questions about them, and write a receipt so anyone can re-run it and get the same fingerprint.</p>
+    <div class="g-modes" role="tablist" aria-label="Choose how this page explains itself">
+      <span class="g-lab">Explain it for</span>
+      <button class="g-mode" role="tab" data-mode="newcomer" aria-controls="gBody">New here</button>
+      <button class="g-mode" role="tab" data-mode="investor" aria-controls="gBody">Investor</button>
+      <button class="g-mode" role="tab" data-mode="developer" aria-controls="gBody">Developer</button>
+    </div>
+    <div id="gBody" role="tabpanel" aria-live="polite"></div>
+  </div>
+</section>
   <section class="hero">
     <div class="holo panel" id="holoPanel">
       <div class="panel-h"><span class="tag">REAL</span><h2>Float <span id="wmo">—</span> · five profiles in depth / lat / lon</h2>
         <div class="right"><button class="ghost" id="spin" aria-pressed="true">auto-rotate</button><button class="ghost" id="reset">reset view</button></div></div>
-      <div id="stage3d" class="stage3d" aria-label="3D view of admitted and rejected Argo levels"></div>
+      <div id="stage3d" class="stage3d" role="img" aria-label="3D view of admitted and rejected Argo levels"></div>
       <div class="legend" id="legend"></div>
       <div class="hint" id="hint">drag to orbit · scroll to zoom · click a point for its provenance</div>
     </div>
     <div class="console panel">
       <div class="panel-h"><span class="tag">QUERY</span><h2>Ask the fixed query set</h2></div>
-      <div class="qrow"><input id="q" type="text" placeholder="e.g. temperature at cycle 50 level 23" autocomplete="off"><button class="primary" id="go">Search</button></div>
+      <div class="qrow"><input id="q" type="text" aria-label="Query" placeholder="e.g. temperature at cycle 50 level 23" autocomplete="off"><button class="primary" id="go">Search</button></div>
       <div class="note">The 13 queries were declared before any ranker ran (8 positive, 5 negative). A lane answers only if its top hit is exactly the requested float / cycle / level; otherwise it abstains.</div>
       <div class="qchips" id="qchips"></div>
-      <div class="answers" id="answers"><div class="empty">Pick a query.</div></div>
+      <div class="answers" id="answers" aria-live="polite"><div class="empty">Pick a query.</div></div>
     </div>
   </section>
 
@@ -107,8 +123,14 @@
   <div id="extensions" class="ext" hidden></div>
 </main>
 <footer class="foot" id="foot"></footer>
+<div class="tour" id="tour" role="dialog" aria-modal="false" aria-labelledby="tourTitle" hidden>
+  <div class="tour-step" id="tourStep"></div><h3 id="tourTitle"></h3><p id="tourText"></p>
+  <div class="tour-btns"><button id="tourDo" class="ghost" hidden>Do it</button><span class="sp"></span><button id="tourPrev">Back</button><button id="tourNext" class="primary">Next</button><button id="tourEnd" class="ghost" aria-label="End tour">✕</button></div>
+</div>
+
 <script type="module" src="/static/holo.js"></script>
 <script type="module" src="/static/live.js"></script>
 <script type="module" src="/static/compare.js"></script>
+<script type="module" src="/static/guide.js"></script>
 </body>
 </html>

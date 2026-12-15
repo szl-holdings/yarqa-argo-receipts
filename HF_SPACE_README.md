@@ -18,6 +18,8 @@ and a receipt bundle that a clean replay must reproduce byte for byte. The holog
 (three.js, vendored) only displays what the back end recorded.
 
 Not production, not a trained model, not a held-out benchmark, not ocean-science validation, no GPU claim.
+
+Guided start: open the START HERE panel and pick New here, Investor or Developer, or use `/?mode=investor&tour=1`.
 Argo data: International Argo Program, https://doi.org/10.17882/42182 (CC BY 4.0). Code: Apache-2.0.
 
 ## Live data lane (LIVE panel, `/#live`)

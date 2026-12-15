@@ -180,3 +180,49 @@ table.lt.small td,table.lt.small th{font-size:11px;padding:3px 5px;white-space:n
 #liveDetail .prov ol{margin:4px 0 0 18px;padding:0}
 .dim{color:var(--g400)}
 @media (max-width:900px){.livewrap{grid-template-columns:1fr}}
+
+/* ---------- guided start, audience modes, tour, touch targets (harden pass 2026-12-15) ---------- */
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--coral);color:#1a0b07;padding:8px 12px;border-radius:8px}
+.skip:focus{left:12px}
+.panel{scroll-margin-top:84px}
+.guide{border-color:rgba(223,115,95,.35)}
+.guide .tag{color:var(--coral);border-color:rgba(223,115,95,.55);background:rgba(60,20,12,.4)}
+.guide.collapsed #gInner{display:none}
+.g-lede{margin:0 0 12px;font-size:15.5px;line-height:1.5;color:var(--g50);max-width:1100px}
+.g-modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
+.g-lab{font-size:12px;color:var(--g300);margin-right:4px}
+.g-mode{border-radius:999px;padding:9px 16px;min-height:38px}
+.g-mode[aria-selected=true]{background:rgba(92,196,191,.16);border-color:var(--teal);color:var(--g50);box-shadow:0 0 14px rgba(92,196,191,.25)}
+.g-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.g-cols>div{background:rgba(8,11,18,.55);border:1px solid rgba(154,167,189,.14);border-radius:10px;padding:10px 12px;min-width:0}
+.g-cols h3{margin:0 0 6px;font-size:13.5px;color:var(--teal);font-weight:650}
+.g-cols p,.g-cols li{font-size:13px;line-height:1.5;color:var(--g200);margin:0 0 6px;overflow-wrap:anywhere}
+.g-cols ul{margin:0;padding-left:18px}
+.g-cols .dim{color:var(--g400);font-size:12px}
+.g-pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11.5px;background:#070b12;border:1px solid rgba(154,167,189,.18);border-radius:8px;padding:8px;margin:0 0 6px;color:var(--g200)}
+.g-apis a{display:inline-block;margin:0 8px 6px 0;font:12px var(--font-mono)}
+.aud{margin:-4px 0 10px;padding:7px 10px;border-left:2px solid var(--coral);background:rgba(223,115,95,.07);border-radius:0 8px 8px 0;font-size:13px;line-height:1.45;color:var(--g200)}
+.aud-l{font:700 10px/1 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-right:6px}
+html[data-audience=developer] .aud{font-family:var(--font-mono);font-size:12px}
+.tour-hi{box-shadow:0 0 0 2px var(--coral),0 0 40px rgba(223,115,95,.35)!important}
+.tour{position:fixed;right:20px;bottom:20px;z-index:60;width:min(420px,calc(100vw - 24px));background:rgba(8,11,18,.97);border:1px solid var(--coral);border-radius:14px;padding:14px 16px;box-shadow:0 20px 60px rgba(0,0,0,.7)}
+.tour[hidden]{display:none}
+.tour-step{font:600 11px/1 var(--font-mono);letter-spacing:.08em;color:var(--coral);margin-bottom:6px}
+.tour h3{margin:0 0 6px;font-size:16px} .tour p{margin:0 0 12px;font-size:14px;line-height:1.5;color:var(--g200)}
+.tour-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap} .tour-btns .sp{flex:1}
+.panel table td button.ghost{white-space:nowrap}
+#liveTable tr[data-id]:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+@media (max-width:1200px){.g-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.g-cols{grid-template-columns:1fr}.g-lede{font-size:14.5px}.tour{left:12px;right:12px;bottom:12px;width:auto}
+  .panel-h .right{margin-left:0;width:100%;flex-wrap:wrap}.panel-h .right button{flex:1 1 auto}.legend .bar{width:80px}}
+/* touch: every control at least 40px tall (laptop mouse users keep the compact look) */
+@media (pointer:coarse),(max-width:980px){
+  button,.btn{min-height:44px;padding:11px 14px}
+  button.ghost{min-height:40px;padding:9px 12px;font-size:12.5px}
+  .qchip{min-height:40px;padding:9px 10px}
+  .g-mode{min-height:44px}
+  input[type=text]{min-height:44px}
+  .g-apis a{padding:10px 6px;margin:0 4px 4px 0}
+}
+/* phone: drop low-priority 3D axis captions (lat/lon ticks, playback caption) that crowd the depth scale; the legend explains them */
+@media (max-width:560px){.label3d.dim{display:none!important}}

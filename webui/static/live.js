@@ -5,8 +5,10 @@ const CH = {yes:"ok", no:"no", unclear:"unc", needs_key:"unc"};
 const ST = {live_publishable:"live · publishable", live_metadata_only:"live · metadata only", live_local_only:"live · local only", allowed_not_wired:"allowed · not wired", blocked:"blocked", unclear:"unclear", needs_key:"needs key"};
 let SRC = [];
 function etTime(t){ try { return new Date(t.utc).toLocaleString("en-US",{timeZone:"America/New_York",dateStyle:"medium",timeStyle:"short"})+" ET"; } catch { return "—"; } }
+async function getJSON(u,o){ let r; try { r = await fetch(u,o); } catch(e){ throw new Error("network error: "+e.message); } const t = await r.text(); let d; try { d = JSON.parse(t); } catch { throw new Error(r.status+" "+t.slice(0,200)); } if(!r.ok && !(d && typeof d==="object" && d.id)) throw new Error(r.status+" "+(d.detail||t).toString().slice(0,200)); return d; }
+function busy(b,on){ if(b){ b.disabled=on; b.setAttribute("aria-busy", on?"true":"false"); } }
 async function load(){
-  const r = await fetch("/api/live/sources"); const d = await r.json(); SRC = d.sources;
+  let d; try { d = await getJSON("/api/live/sources"); } catch(e){ $("liveTable").innerHTML='<div class="warn">Could not load the source registry: '+esc(e.message)+'</div>'; return; } SRC = d.sources;
   $("liveCounts").innerHTML = Object.entries(d.counts).map(([k,v])=>'<span class="chip">'+esc(ST[k]||k)+' · '+v+'</span>').join(" ")
     + ' <span class="chip hash" title="Argo receipt is unchanged by the live lane">argo receipt '+esc(d.argo_receipt_sha256.slice(0,12))+'…</span>';
   $("liveTable").innerHTML = '<table class="lt"><thead><tr><th>id</th><th>source</th><th>region</th><th>live fetch</th><th>redistribute</th><th>status</th><th>last fetch</th><th></th></tr></thead><tbody>'
@@ -17,7 +19,7 @@ async function load(){
     + '</tbody></table>';
   document.querySelectorAll("button.lf").forEach(b=>b.onclick=()=>fetchOne(b.dataset.id));
   document.querySelectorAll("button.lv").forEach(b=>b.onclick=()=>view(b.dataset.id));
-  document.querySelectorAll("#liveTable tr[data-id]").forEach(tr=>tr.onclick=(e)=>{ if(e.target.tagName!=="BUTTON") explain(tr.dataset.id); });
+  document.querySelectorAll("#liveTable tr[data-id]").forEach(tr=>{ tr.tabIndex=0; tr.onclick=(e)=>{ if(e.target.tagName!=="BUTTON") explain(tr.dataset.id); }; tr.onkeydown=(e)=>{ if((e.key==="Enter"||e.key===" ") && e.target===tr){ e.preventDefault(); explain(tr.dataset.id); } }; });
 }
 function explain(id){ const s=SRC.find(x=>x.id===id); $("liveDetail").innerHTML='<h3>'+esc(s.id+" · "+s.name)+'</h3><p>'+esc(s.reason)+'</p><p class="dim">Licence: <a href="'+esc(s.licence_url)+'" target="_blank" rel="noopener">'+esc(s.licence)+'</a><br>Endpoint: <code>'+esc(s.endpoint)+'</code></p>'; }
 function render(r){
@@ -38,10 +40,10 @@ function render(r){
     +(r.conditions?'<div class="warn">'+esc(r.conditions)+'</div>':'')+(r.data_status?'<div><b>data status</b> '+esc(r.data_status)+'</div>':'')+(r.required_attribution?'<div><b>attribution</b> '+esc(r.required_attribution)+'</div>':'')+'<div><b>units</b> <code>'+esc(JSON.stringify(r.units))+'</code></div><div><b>identifiers</b> <code>'+esc(JSON.stringify(r.identifiers))+'</code></div>'
     +'<div><b>requests</b><ol>'+(r.requests||[]).map(q=>'<li><code>'+esc(q.url)+'</code> · HTTP '+esc(q.http_status??q.error)+' · '+esc(q.bytes??"")+' B · sha256 '+esc((q.sha256||"").slice(0,16))+'…</li>').join("")+'</ol></div></div>';
 }
-async function view(id){ const r=await fetch("/api/live/sample/"+id); if(r.ok) render(await r.json()); else $("liveDetail").innerHTML='<div class="warn">'+esc(await r.text())+'</div>'; }
-async function fetchOne(id){ $("liveDetail").innerHTML='<div class="dim">fetching '+esc(id)+' live…</div>'; const r=await fetch("/api/live/fetch/"+id,{method:"POST"}); render(await r.json()); load(); }
-$("liveAll").onclick = async ()=>{ $("liveDetail").innerHTML='<div class="dim">fetching every allowed source (bounded requests, ~15–60 s)…</div>';
-  const r=await fetch("/api/live/fetch_all",{method:"POST"}); const d=await r.json();
+async function view(id){ try { render(await getJSON("/api/live/sample/"+id)); } catch(e){ $("liveDetail").innerHTML='<div class="warn">'+esc(e.message)+'</div>'; } }
+async function fetchOne(id){ $("liveDetail").innerHTML='<div class="dim" role="status">fetching '+esc(id)+' live…</div>'; document.querySelectorAll("button.lf").forEach(b=>busy(b,true)); try { render(await getJSON("/api/live/fetch/"+id,{method:"POST"})); } catch(e){ $("liveDetail").innerHTML='<div class="warn">'+esc(id)+' fetch failed: '+esc(e.message)+'</div>'; } load(); }
+$("liveAll").onclick = async ()=>{ const btn=$("liveAll"); if(btn.disabled) return; busy(btn,true); $("liveDetail").innerHTML='<div class="dim" role="status">fetching every allowed source (bounded requests, ~15–60 s)…</div>';
+  let d; try { d = await getJSON("/api/live/fetch_all",{method:"POST"}); } catch(e){ $("liveDetail").innerHTML='<div class="warn">Fetch all failed: '+esc(e.message)+'</div>'; busy(btn,false); return; } busy(btn,false);
   $("liveDetail").innerHTML='<div class="okb">live: '+esc((d.ok||[]).join(", "))+'</div>'+(d.cache&&d.cache.length?'<div class="warn">from cache: '+esc(d.cache.join(", "))+'</div>':'')
     +(d.failed&&d.failed.length?'<div class="warn">failed: '+esc(d.failed.join(", "))+'</div>':'')+'<div class="dim">not fetched (blocked / unclear / needs key / not wired): '+esc((d.skipped||[]).join(", "))+'</div><div class="dim">live receipt index sha256 <code>'+esc(d.summary.index_sha256)+'</code></div>'; load(); };
 load();

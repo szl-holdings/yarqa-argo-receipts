@@ -58,8 +58,12 @@ function renderRev(d){
     + '</tbody></table></div>';
 }
 
-async function loadCmp(){ const r=await fetch("/api/live/compare"); if(r.ok) renderCompare(await r.json()); else $("cmpBody").innerHTML='<div class="empty">No comparison yet. Click "Re-run comparison".</div>'; }
-async function loadRev(){ const r=await fetch("/api/live/revisions"); if(r.ok) renderRev(await r.json()); else $("revBody").innerHTML='<div class="empty">No revision watch yet. Click "Re-fetch watched windows".</div>'; }
-$("cmpRun").onclick = async ()=>{ $("cmpBody").innerHTML='<div class="dim">fetching bounded windows (Eastport, Tokyo'+'… ~20–60 s)…</div>'; const r=await fetch("/api/live/compare/run",{method:"POST"}); if(r.ok) renderCompare(await r.json()); else $("cmpBody").innerHTML='<div class="warn">'+esc(await r.text())+'</div>'; };
-$("revRun").onclick = async ()=>{ $("revBody").innerHTML='<div class="dim">re-fetching the same windows…</div>'; const r=await fetch("/api/live/revisions/run",{method:"POST"}); if(r.ok) renderRev(await r.json()); else $("revBody").innerHTML='<div class="warn">'+esc(await r.text())+'</div>'; };
+async function req(u,o){ try { const r=await fetch(u,o); if(r.ok) return { ok:true, data: await r.json() }; return { ok:false, status:r.status, msg:(await r.text()).slice(0,300) }; } catch(e){ return { ok:false, status:0, msg:"network error: "+e.message }; } }
+async function loadCmp(){ const r=await req("/api/live/compare"); if(r.ok) renderCompare(r.data); else $("cmpBody").innerHTML=r.status===0?'<div class="warn">'+esc(r.msg)+'</div>':'<div class="empty">No comparison yet. Click "Re-run comparison".</div>'; }
+async function loadRev(){ const r=await req("/api/live/revisions"); if(r.ok) renderRev(r.data); else $("revBody").innerHTML=r.status===0?'<div class="warn">'+esc(r.msg)+'</div>':'<div class="empty">No revision watch yet. Click "Re-fetch watched windows".</div>'; }
+async function runBtn(btn, body, msg, url, render){ if(btn.disabled) return; btn.disabled=true; btn.setAttribute("aria-busy","true"); $(body).innerHTML='<div class="dim" role="status">'+msg+'</div>';
+  try { const r=await req(url,{method:"POST"}); if(r.ok) { try { render(r.data); } catch(e){ $(body).innerHTML='<div class="warn">Could not draw the result: '+esc(e.message)+'</div>'; } } else $(body).innerHTML='<div class="warn">'+esc((r.status?r.status+" ":"")+r.msg)+'</div>'; }
+  finally { btn.disabled=false; btn.setAttribute("aria-busy","false"); } }
+$("cmpRun").onclick = ()=>runBtn($("cmpRun"),"cmpBody","fetching bounded windows (Eastport, Tokyo… ~20–60 s)…","/api/live/compare/run",renderCompare);
+$("revRun").onclick = ()=>runBtn($("revRun"),"revBody","re-fetching the same windows…","/api/live/revisions/run",renderRev);
 loadCmp(); loadRev();

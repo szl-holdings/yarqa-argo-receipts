@@ -115,6 +115,12 @@ no network needed) with an automatic 2D fallback when WebGL is unavailable (`?fo
   `/api/extensions`, `/api/run/stream` (live re-run in a temp dir), `POST /api/resume` (hard kill + resume in a temp dir).
 - Check everything: `python webui/check_endpoints.py http://127.0.0.1:8766`.
 - Windows: `Start YARQA Holo Demo.bat` / `Stop YARQA Holo Demo.bat` (port 8766 only).
+- Guided start: a START HERE panel explains the page in one paragraph and switches its wording for three audiences
+  (New here, Investor, Developer). Each panel then gets a one-line caption for that audience, and "Take the guided tour"
+  walks six panels with optional one-click actions (ask Q01, clean replay, tamper test, live pipeline). Every number
+  in the guide is read from `/api/meta`, `/api/stages` and `/api/live/sources`. Deep links: `/?mode=investor`,
+  `/?mode=developer`, `/?mode=newcomer`; add `&tour=1` to start the tour. `tests/test_webui_static.py` checks the
+  page assets and element ids and that the guide copy stays inside the bounded-claims scope.
 
 ## Live data lane (LIVE panel, `/#live`)
 27 scouted public ocean sources (PEI and Atlantic Canada, Japan, global) in `live/registry.py`, each with two separate
