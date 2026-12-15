@@ -39,10 +39,18 @@ def _h(obj) -> str:
 
 
 def _morning(sid):
-    p = lc.CACHE / sid / "latest_morning.json"
-    if not p.exists():
-        p = lc.CACHE / sid / "latest.json"
-    return json.loads(p.read_text()) if p.exists() else None
+    """Baseline sample: the published receipt (same on every install, incl. the Space) when it carries values,
+    else the frozen first local fetch, else the latest local fetch."""
+    pub = lc.PUBLISH / "receipts" / f"{sid}.json"
+    if pub.exists():
+        r = json.loads(pub.read_text())
+        if r.get("sample") and r["sample"].get("rows"):
+            return r
+    for name in ("latest_morning.json", "latest.json"):
+        p = lc.CACHE / sid / name
+        if p.exists():
+            return json.loads(p.read_text())
+    return None
 
 
 def freeze_morning():
