@@ -257,6 +257,8 @@ def temperature_snapshot():
     out = []
     for sid, label, region, tcol, zcol in TEMP_SOURCES:
         p = lc.CACHE / sid / "latest.json"
+        if not p.exists() and BY_ID[sid]["redistribute"] == "yes":
+            p = lc.PUBLISH / "receipts" / f"{sid}.json"  # fresh install (e.g. the Space): the published sample
         e = {"source_id": sid, "label": label, "region": region, "redistribute": BY_ID[sid]["redistribute"]}
         if not p.exists():
             e["note"] = "not fetched yet on this install"
