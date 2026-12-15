@@ -416,3 +416,80 @@ def live_receipt():
     if not p.exists():
         raise HTTPException(404, "no live receipt yet")
     return json.loads(p.read_text())
+
+
+
+# ---------------------------------------------------------------- cross-source comparison + revision watch (additive)
+from live import compare as live_cmp  # noqa: E402
+from live import revisions as live_rev  # noqa: E402
+
+_CMP_LOCK = threading.Lock()
+_CMP_LAST = {"compare": 0.0, "revisions": 0.0}
+
+
+def _load_json(p):
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _cmp_view(full):
+    """Local install: full result (CHS values shown locally). Public mode: licence-gated view only."""
+    if full is None:
+        return None
+    return live_cmp.public_view(full) if PUBLIC_MODE else full
+
+
+@app.get("/api/live/compare")
+def live_compare():
+    full = _load_json(live_conn.CACHE / "compare" / "latest.json")
+    if full is not None and (not PUBLIC_MODE or not full.get("include_restricted")):
+        out = _cmp_view(full)
+    else:
+        out = _load_json(live_conn.PUBLISH / "compare.json")
+    if out is None:
+        raise HTTPException(404, "no comparison yet; POST /api/live/compare/run")
+    out = dict(out)
+    out["public_mode"] = PUBLIC_MODE
+    return out
+
+
+@app.post("/api/live/compare/run")
+def live_compare_run():
+    if not _CMP_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "a comparison or revision watch is already running")
+    try:
+        if PUBLIC_MODE and time.time() - _CMP_LAST["compare"] < PUBLIC_FETCH_COOLDOWN_S:
+            return live_compare()
+        full, pub = live_cmp.run(include_restricted=not PUBLIC_MODE)
+        _CMP_LAST["compare"] = time.time()
+        out = dict(pub if PUBLIC_MODE else full)
+        out["public_mode"] = PUBLIC_MODE
+        return out
+    finally:
+        _CMP_LOCK.release()
+
+
+@app.get("/api/live/revisions")
+def live_revisions():
+    full = _load_json(live_conn.CACHE / "revisions" / "latest.json")
+    hist = _load_json(live_conn.PUBLISH / "revision_watch.json") or {"runs": []}
+    if full is not None and PUBLIC_MODE:
+        full = live_rev.public_view(full)
+    latest = full or (hist["runs"][-1] if hist.get("runs") else None)
+    if latest is None:
+        raise HTTPException(404, "no revision watch yet; POST /api/live/revisions/run")
+    return {"latest": latest, "history": [{"generated": r.get("generated"), "public_sha256": r.get("public_sha256"),
+                                           "verdicts": {t.get("target"): t.get("verdict") or t.get("skipped") for t in r.get("targets", [])}}
+                                          for r in hist.get("runs", [])], "public_mode": PUBLIC_MODE}
+
+
+@app.post("/api/live/revisions/run")
+def live_revisions_run():
+    if not _CMP_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "a comparison or revision watch is already running")
+    try:
+        if not (PUBLIC_MODE and time.time() - _CMP_LAST["revisions"] < PUBLIC_FETCH_COOLDOWN_S):
+            live_rev.run(include_restricted=not PUBLIC_MODE)
+            _CMP_LAST["revisions"] = time.time()
+        return live_revisions()
+    finally:
+        _CMP_LOCK.release()

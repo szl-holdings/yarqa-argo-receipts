@@ -92,10 +92,23 @@
       <div id="liveDetail" class="panel-in"><div class="empty">Click a row for its licence decision, or "view" / "fetch" for a live sample and its provenance.</div></div></div>
     <div class="note">Additive lane: the Argo receipt above is not read or written here. <b>live fetch</b> and <b>redistribute</b> are separate decisions. Sources marked local only (CHS IWLS, PSMSL, UHSLC, IOC) are displayed on this machine but only their fetch parameters, hashes and receipts go into the publishable tree. Bounded research prototype; not validation, not production, not for navigation.</div>
   </section>
+  <section class="panel live-panel" id="comparePanel">
+    <div class="panel-h"><span class="tag">COMPARE</span><h2>Cross-source tide signal · PEI / Atlantic / Japan</h2>
+      <div class="right"><button class="primary" id="cmpRun">Re-run comparison</button></div></div>
+    <div id="cmpBody"><div class="empty">loading comparison…</div></div>
+    <div class="note">Shape summary only: hourly top-of-hour values, gaps counted and never filled, a least-squares fit of one semidiurnal and one diurnal sinusoid (bands, not separated constituents), and observed minus each agency's own predictions. Datums differ, so only demeaned curves are overlaid. Tokyo comes from JMA's latest archived month, not the same dates. Charlottetown (CHS) is computed and shown only on a local install; a public deployment withholds its values and derived numbers. Research prototype; not a tidal analysis, not validation, not a benchmark.</div>
+  </section>
+  <section class="panel live-panel" id="revPanel">
+    <div class="panel-h"><span class="tag">REVISION WATCH</span><h2>Same window, fetched again · did the source change?</h2>
+      <div class="right"><button class="primary" id="revRun">Re-fetch watched windows</button></div></div>
+    <div id="revBody"><div class="empty">loading revision watch…</div></div>
+    <div class="note">Each target is a fixed request (absolute time window or one fixed file). We record HTTP status, bytes, payload SHA-256 and a SHA-256 of the parsed values, then compare with the previous watch and with the morning sample. "Identical" is reported as identical; nothing is inferred.</div>
+  </section>
   <div id="extensions" class="ext" hidden></div>
 </main>
 <footer class="foot" id="foot"></footer>
 <script type="module" src="/static/holo.js"></script>
 <script type="module" src="/static/live.js"></script>
+<script type="module" src="/static/compare.js"></script>
 </body>
 </html>

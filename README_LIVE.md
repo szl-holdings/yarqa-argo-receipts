@@ -40,3 +40,24 @@ queries.json), so the deterministic hash stays 6a2bf529...2b58 on Linux (17faab6
 ## Do NOT publish
 live_cache/, screenshots-live/live_P1*.png (shows CHS values), and any values for P1, P3, O2, O4 (local only),
 J2, J3, J5, J6 (blocked/unclear), P4/O5 (not fetched).
+
+
+## Cross-source comparison and revision watch (added Dec 15, 2026, about 9 AM ET)
+- live/compare.py - tide-signal comparison over one bounded window: NOAA Eastport (O3, last 7 full UTC days, with NOAA
+  predictions), JMA Tokyo (J1, last 7 days of the latest archived month, so NOT the same dates) and, on a local install
+  only, CHS Charlottetown (P1, with CHS predictions). Per series: hourly top-of-hour values (gaps counted, never filled),
+  range, a least-squares fit of one semidiurnal and one diurnal sinusoid (bands; 7 days cannot separate M2/S2 or K1/O1),
+  and observed minus the agency's own predictions. Storm window: post-tropical storm Fiona, 2022-09-22 to 2022-09-27 UTC,
+  Eastport (public) and Charlottetown (local only). Near-surface temperature snapshot from samples already fetched
+  (Argo Canada, Argo JMA, Bedford Basin, AZMP), labelled as context, not like-for-like.
+- live/revisions.py - revision watch: re-fetches fixed windows (JMA Tokyo bulk file, two fixed Argo profile files, three
+  CIOOS/CEOTR ERDDAP windows, a NOAA Eastport window, and locally the CHS Charlottetown window) and records HTTP status,
+  bytes, payload SHA-256 and a SHA-256 of the parsed values; compares with the previous watch and with the morning sample.
+  It reports "identical" when nothing changed.
+- API: GET /api/live/compare, POST /api/live/compare/run, GET /api/live/revisions, POST /api/live/revisions/run.
+  Public mode never fetches P1 and strips values and derived statistics of every redistribute != yes source.
+- Published: live_publish/compare.json and live_publish/revision_watch.json hold the public (gated) views only.
+- Tests: tests/test_compare.py (gap counting, fit on synthetic data, sentinel CHS values never in public output, public
+  mode does not fetch CHS, revision diff logic, published files gated).
+- Research prototype: shape summaries, not a tidal analysis, not ocean-science validation, not a benchmark, not production.
+

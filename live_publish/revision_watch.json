@@ -1,0 +1,1023 @@
+{
+  "runs": [
+    {
+      "version": "revision-watch 0.1 (2026-12-15)",
+      "generated": {
+        "utc": "2026-12-15T13:46:41Z",
+        "et": "2026-12-15T08:46:41-05:00"
+      },
+      "include_restricted": true,
+      "targets": [
+        {
+          "target": "J1_jma_zip",
+          "source_id": "J1",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:36Z",
+            "et": "2026-12-15T08:46:36-05:00"
+          },
+          "url": "https://www.data.jma.go.jp/kaiyou/data/db/tide/sea_lev_var/download/TK.hry.zip",
+          "window": [
+            "whole bulk file",
+            "TK.hry.zip"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1196158,
+          "payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+          "n_rows": 27029,
+          "values_sha256": "975af226ce814f4a18bed53fac1e78a128c7663584d05f1f911fb5d64c085cb4",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_payload": {
+              "morning_payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "first watch observation (baseline); payload identical to the morning fetch"
+        },
+        {
+          "target": "E1_argo_file",
+          "source_id": "E1",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:36Z",
+            "et": "2026-12-15T08:46:36-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/R4902578_164.nc",
+          "window": [
+            "fixed file",
+            "R4902578_164.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 82036,
+          "payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+          "n_rows": 569,
+          "values_sha256": "910b884ced2ca37225b68d04e3c0fc36e693ae70471d1a03f3d72f143fc306a2",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_payload": {
+              "morning_payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "first watch observation (baseline); payload identical to the morning fetch"
+        },
+        {
+          "target": "J4_argo_file",
+          "source_id": "J4",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:37Z",
+            "et": "2026-12-15T08:46:37-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/R2904108_025.nc",
+          "window": [
+            "fixed file",
+            "R2904108_025.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 37816,
+          "payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+          "n_rows": 170,
+          "values_sha256": "a6b1c9886ac1d7eb3dce1a5fd31963b6100464f563ed66d05c94c74eeae2713d",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_payload": {
+              "morning_payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "first watch observation (baseline); payload identical to the morning fetch"
+        },
+        {
+          "target": "E5_erddap_window",
+          "source_id": "E5",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:37Z",
+            "et": "2026-12-15T08:46:37-05:00"
+          },
+          "url": "https://ceotr.ocean.dal.ca/erddap/tabledap/new_bb1_hyp_level2_binned.csv?time,latitude,longitude,depth,station_id,sea_water_temperature,sea_surface_temperature,sea_water_practical_salinity&time%3E=2026-12-10T13:39:35Z&time%3C=2026-12-10T13:39:51Z",
+          "window": [
+            "2026-12-10T13:39:36Z",
+            "2026-12-10T13:39:50Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1235,
+          "payload_sha256": "02bbb9b2fce5309ce5b5e8f0272a3b2e157232bcdf384e00959d32f64042c384",
+          "n_rows": 12,
+          "values_sha256": "8148b6c00e01217de75fef1b331895f8a914a7b07f1dc7f44bf87d1e9fa9cc70",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "first watch observation (baseline); 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E2_erddap_window",
+          "source_id": "E2",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:38Z",
+            "et": "2026-12-15T08:46:38-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_ctd.csv?time,latitude,longitude,depth,station,TEMPS901,TEMPPR01,TEMPS601&time%3E=2026-09-23T12:26:26Z",
+          "window": [
+            "2026-09-23T12:27:26Z",
+            "2026-09-23T12:27:26Z"
+          ],
+          "note": "primary request returned HTTP 404 (ERDDAP actual_range metadata ends before the newest row); re-requested with a lower time bound only and kept rows inside the window",
+          "ok": true,
+          "http_status": 200,
+          "bytes": 10095,
+          "payload_sha256": "a28d914270126b69a9cfa706e280815cbfc6e16f89da4113ebe4ffb2092a91ac",
+          "n_rows": 140,
+          "values_sha256": "b1e938082570c283a63ee3044cbd771455e4690c8fc65dde1c7108e2c7fc6892",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 140,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 128,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "first watch observation (baseline); 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E4_erddap_window",
+          "source_id": "E4",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:40Z",
+            "et": "2026-12-15T08:46:40-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_bottle_bbmp.csv?time,latitude,longitude,depth,station,Chlorophyll_A&time%3E=2024-12-31T13:16:59Z&time%3C=2024-12-31T13:19:01Z",
+          "window": [
+            "2024-12-31T13:17:00Z",
+            "2024-12-31T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 535,
+          "payload_sha256": "b6fc9f160aa387c9a3d1fe9f6b6b90f9a224e2e1cd61eea659490ec964070508",
+          "n_rows": 8,
+          "values_sha256": "cc4fbb09b9f4bd3dd2e809fd3a5c6f1350335f436d9c13a870014e231ab42534",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_sample": {
+              "rows_before": 4,
+              "rows_after": 4,
+              "rows_matched": 4,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "first watch observation (baseline); 4/4 morning rows found, 0 changed"
+        },
+        {
+          "target": "O3_coops_window",
+          "source_id": "O3",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:41Z",
+            "et": "2026-12-15T08:46:41-05:00"
+          },
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261215%2012:06&end_date=20261215%2013:12&station=8410140&product=water_level&datum=MLLW&time_zone=gmt&units=metric&format=json&application=SZL_YARQA_demo",
+          "window": [
+            "2026-12-15 12:06",
+            "2026-12-15 13:12"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 991,
+          "payload_sha256": "1f85c3fd05d43251778279609edfe0b67b835d790a3ae8fb71d5d186d8944e6a",
+          "n_rows": 12,
+          "values_sha256": "aa6394b825b48f7fe042719fa574545601e5ab2e0f1f83cb4860e5845e428964",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "first watch observation (baseline); 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "P1_iwls_window",
+          "source_id": "P1",
+          "retrieved": {
+            "utc": "2026-12-15T13:46:41Z",
+            "et": "2026-12-15T08:46:41-05:00"
+          },
+          "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc21f/data?time-series-code=wlo&from=2026-12-15T13%3A12%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+          "window": [
+            "2026-12-15T13:12:00Z",
+            "2026-12-15T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1016,
+          "payload_sha256": "a938b99648338b71e00717820a4d70306eee4e482330ff05a3d7a0c24be2ee34",
+          "n_rows": 8,
+          "values_sha256": "71189470b1881233249975b4436704d5e0e55cfb4cffe34ded893f4c42faec17",
+          "redistribute": "no",
+          "comparisons": {
+            "vs_morning_sample": {
+              "rows_before": 8,
+              "rows_after": 8,
+              "rows_matched": 8,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": "withheld (redistribute != yes)",
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "first watch observation (baseline); 8/8 morning rows found, 0 changed"
+        }
+      ],
+      "claims": "re-fetch of fixed windows; reports only changes actually observed in bytes or parsed values. Bounded research prototype.",
+      "public_sha256": "44e7ec90456dfec9999020cddf9baef8f1f10923884769361e3cb7cc6155526a"
+    },
+    {
+      "version": "revision-watch 0.1 (2026-12-15)",
+      "generated": {
+        "utc": "2026-12-15T13:50:29Z",
+        "et": "2026-12-15T08:50:29-05:00"
+      },
+      "include_restricted": true,
+      "targets": [
+        {
+          "target": "J1_jma_zip",
+          "source_id": "J1",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:23Z",
+            "et": "2026-12-15T08:50:23-05:00"
+          },
+          "url": "https://www.data.jma.go.jp/kaiyou/data/db/tide/sea_lev_var/download/TK.hry.zip",
+          "window": [
+            "whole bulk file",
+            "TK.hry.zip"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1196158,
+          "payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+          "n_rows": 27029,
+          "values_sha256": "975af226ce814f4a18bed53fac1e78a128c7663584d05f1f911fb5d64c085cb4",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:13Z",
+                "et": "2026-12-15T08:50:13-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 27029,
+              "rows_after": 27029,
+              "rows_matched": 27029,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "E1_argo_file",
+          "source_id": "E1",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:24Z",
+            "et": "2026-12-15T08:50:24-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/R4902578_164.nc",
+          "window": [
+            "fixed file",
+            "R4902578_164.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 82036,
+          "payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+          "n_rows": 569,
+          "values_sha256": "910b884ced2ca37225b68d04e3c0fc36e693ae70471d1a03f3d72f143fc306a2",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:36Z",
+                "et": "2026-12-15T08:46:36-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 569,
+              "rows_after": 569,
+              "rows_matched": 569,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "J4_argo_file",
+          "source_id": "J4",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:25Z",
+            "et": "2026-12-15T08:50:25-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/R2904108_025.nc",
+          "window": [
+            "fixed file",
+            "R2904108_025.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 37816,
+          "payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+          "n_rows": 170,
+          "values_sha256": "a6b1c9886ac1d7eb3dce1a5fd31963b6100464f563ed66d05c94c74eeae2713d",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:37Z",
+                "et": "2026-12-15T08:46:37-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 170,
+              "rows_after": 170,
+              "rows_matched": 170,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "E5_erddap_window",
+          "source_id": "E5",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:26Z",
+            "et": "2026-12-15T08:50:26-05:00"
+          },
+          "url": "https://ceotr.ocean.dal.ca/erddap/tabledap/new_bb1_hyp_level2_binned.csv?time,latitude,longitude,depth,station_id,sea_water_temperature,sea_surface_temperature,sea_water_practical_salinity&time%3E=2026-12-10T13:39:35Z&time%3C=2026-12-10T13:39:51Z",
+          "window": [
+            "2026-12-10T13:39:36Z",
+            "2026-12-10T13:39:50Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1235,
+          "payload_sha256": "02bbb9b2fce5309ce5b5e8f0272a3b2e157232bcdf384e00959d32f64042c384",
+          "n_rows": 12,
+          "values_sha256": "8148b6c00e01217de75fef1b331895f8a914a7b07f1dc7f44bf87d1e9fa9cc70",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:37Z",
+                "et": "2026-12-15T08:46:37-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E2_erddap_window",
+          "source_id": "E2",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:26Z",
+            "et": "2026-12-15T08:50:26-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_ctd.csv?time,latitude,longitude,depth,station,TEMPS901,TEMPPR01,TEMPS601&time%3E=2026-09-23T12:26:26Z",
+          "window": [
+            "2026-09-23T12:27:26Z",
+            "2026-09-23T12:27:26Z"
+          ],
+          "note": "primary request returned HTTP 404 (ERDDAP actual_range metadata ends before the newest row); re-requested with a lower time bound only and kept rows inside the window",
+          "ok": true,
+          "http_status": 200,
+          "bytes": 10095,
+          "payload_sha256": "a28d914270126b69a9cfa706e280815cbfc6e16f89da4113ebe4ffb2092a91ac",
+          "n_rows": 140,
+          "values_sha256": "b1e938082570c283a63ee3044cbd771455e4690c8fc65dde1c7108e2c7fc6892",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:38Z",
+                "et": "2026-12-15T08:46:38-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 140,
+              "rows_after": 140,
+              "rows_matched": 140,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 140,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 128,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E4_erddap_window",
+          "source_id": "E4",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:29Z",
+            "et": "2026-12-15T08:50:29-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_bottle_bbmp.csv?time,latitude,longitude,depth,station,Chlorophyll_A&time%3E=2024-12-31T13:16:59Z&time%3C=2024-12-31T13:19:01Z",
+          "window": [
+            "2024-12-31T13:17:00Z",
+            "2024-12-31T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 535,
+          "payload_sha256": "b6fc9f160aa387c9a3d1fe9f6b6b90f9a224e2e1cd61eea659490ec964070508",
+          "n_rows": 8,
+          "values_sha256": "cc4fbb09b9f4bd3dd2e809fd3a5c6f1350335f436d9c13a870014e231ab42534",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:40Z",
+                "et": "2026-12-15T08:46:40-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 4,
+              "rows_after": 4,
+              "rows_matched": 4,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 4,
+              "rows_after": 4,
+              "rows_matched": 4,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; 4/4 morning rows found, 0 changed"
+        },
+        {
+          "target": "O3_coops_window",
+          "source_id": "O3",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:29Z",
+            "et": "2026-12-15T08:50:29-05:00"
+          },
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261215%2012:06&end_date=20261215%2013:12&station=8410140&product=water_level&datum=MLLW&time_zone=gmt&units=metric&format=json&application=SZL_YARQA_demo",
+          "window": [
+            "2026-12-15 12:06",
+            "2026-12-15 13:12"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 991,
+          "payload_sha256": "1f85c3fd05d43251778279609edfe0b67b835d790a3ae8fb71d5d186d8944e6a",
+          "n_rows": 12,
+          "values_sha256": "aa6394b825b48f7fe042719fa574545601e5ab2e0f1f83cb4860e5845e428964",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:41Z",
+                "et": "2026-12-15T08:46:41-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "P1_iwls_window",
+          "source_id": "P1",
+          "retrieved": {
+            "utc": "2026-12-15T13:50:29Z",
+            "et": "2026-12-15T08:50:29-05:00"
+          },
+          "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc21f/data?time-series-code=wlo&from=2026-12-15T13%3A12%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+          "window": [
+            "2026-12-15T13:12:00Z",
+            "2026-12-15T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1016,
+          "payload_sha256": "a938b99648338b71e00717820a4d70306eee4e482330ff05a3d7a0c24be2ee34",
+          "n_rows": 8,
+          "values_sha256": "71189470b1881233249975b4436704d5e0e55cfb4cffe34ded893f4c42faec17",
+          "redistribute": "no",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:46:41Z",
+                "et": "2026-12-15T08:46:41-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 8,
+              "rows_after": 8,
+              "rows_matched": 8,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": "withheld (redistribute != yes)"
+            },
+            "vs_morning_sample": {
+              "rows_before": 8,
+              "rows_after": 8,
+              "rows_matched": 8,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": "withheld (redistribute != yes)",
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, values identical vs previous watch; 8/8 morning rows found, 0 changed"
+        }
+      ],
+      "claims": "re-fetch of fixed windows; reports only changes actually observed in bytes or parsed values. Bounded research prototype.",
+      "public_sha256": "2611ab330c45f51305b381afb99ba79bbfc3793dfe364a9ce710aad1bc16eae8"
+    },
+    {
+      "version": "revision-watch 0.1 (2026-12-15)",
+      "generated": {
+        "utc": "2026-12-15T13:53:24Z",
+        "et": "2026-12-15T08:53:24-05:00"
+      },
+      "include_restricted": true,
+      "targets": [
+        {
+          "target": "J1_jma_zip",
+          "source_id": "J1",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:19Z",
+            "et": "2026-12-15T08:53:19-05:00"
+          },
+          "url": "https://www.data.jma.go.jp/kaiyou/data/db/tide/sea_lev_var/download/TK.hry.zip",
+          "window": [
+            "whole bulk file",
+            "TK.hry.zip"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1196158,
+          "payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+          "n_rows": 27029,
+          "values_sha256": "975af226ce814f4a18bed53fac1e78a128c7663584d05f1f911fb5d64c085cb4",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:23Z",
+                "et": "2026-12-15T08:50:23-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 27029,
+              "rows_after": 27029,
+              "rows_matched": 27029,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "E1_argo_file",
+          "source_id": "E1",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:20Z",
+            "et": "2026-12-15T08:53:20-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/R4902578_164.nc",
+          "window": [
+            "fixed file",
+            "R4902578_164.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 82036,
+          "payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+          "n_rows": 569,
+          "values_sha256": "96deaa647dc0e984a761be98653dcbbcf7c5c9c66b0f70350b86f686650fb889",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:24Z",
+                "et": "2026-12-15T08:50:24-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 569,
+              "rows_after": 569,
+              "rows_matched": 569,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "J4_argo_file",
+          "source_id": "J4",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:20Z",
+            "et": "2026-12-15T08:53:20-05:00"
+          },
+          "url": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/R2904108_025.nc",
+          "window": [
+            "fixed file",
+            "R2904108_025.nc"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 37816,
+          "payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+          "n_rows": 170,
+          "values_sha256": "c7a69d94153b20953e1376a091b512fba75e46007c2aded4851f0f9d96e88f9f",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:25Z",
+                "et": "2026-12-15T08:50:25-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 170,
+              "rows_after": 170,
+              "rows_matched": 170,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_payload": {
+              "morning_payload_sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+              "bytes_changed": false
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; payload identical to the morning fetch"
+        },
+        {
+          "target": "E5_erddap_window",
+          "source_id": "E5",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:21Z",
+            "et": "2026-12-15T08:53:21-05:00"
+          },
+          "url": "https://ceotr.ocean.dal.ca/erddap/tabledap/new_bb1_hyp_level2_binned.csv?time,latitude,longitude,depth,station_id,sea_water_temperature,sea_surface_temperature,sea_water_practical_salinity&time%3E=2026-12-10T13:39:35Z&time%3C=2026-12-10T13:39:51Z",
+          "window": [
+            "2026-12-10T13:39:36Z",
+            "2026-12-10T13:39:50Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1235,
+          "payload_sha256": "02bbb9b2fce5309ce5b5e8f0272a3b2e157232bcdf384e00959d32f64042c384",
+          "n_rows": 12,
+          "values_sha256": "8148b6c00e01217de75fef1b331895f8a914a7b07f1dc7f44bf87d1e9fa9cc70",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:26Z",
+                "et": "2026-12-15T08:50:26-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E2_erddap_window",
+          "source_id": "E2",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:21Z",
+            "et": "2026-12-15T08:53:21-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_ctd.csv?time,latitude,longitude,depth,station,TEMPS901,TEMPPR01,TEMPS601&time%3E=2026-09-23T12:26:26Z",
+          "window": [
+            "2026-09-23T12:27:26Z",
+            "2026-09-23T12:27:26Z"
+          ],
+          "note": "primary request returned HTTP 404 (ERDDAP actual_range metadata ends before the newest row); re-requested with a lower time bound only and kept rows inside the window",
+          "ok": true,
+          "http_status": 200,
+          "bytes": 10095,
+          "payload_sha256": "a28d914270126b69a9cfa706e280815cbfc6e16f89da4113ebe4ffb2092a91ac",
+          "n_rows": 140,
+          "values_sha256": "c5464e4496b910ab74324ba48625decedba619ffdea6a7889f767c08b1cadf03",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:26Z",
+                "et": "2026-12-15T08:50:26-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 140,
+              "rows_after": 140,
+              "rows_matched": 140,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 140,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 128,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "E4_erddap_window",
+          "source_id": "E4",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:24Z",
+            "et": "2026-12-15T08:53:24-05:00"
+          },
+          "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_bottle_bbmp.csv?time,latitude,longitude,depth,station,Chlorophyll_A&time%3E=2024-12-31T13:16:59Z&time%3C=2024-12-31T13:19:01Z",
+          "window": [
+            "2024-12-31T13:17:00Z",
+            "2024-12-31T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 535,
+          "payload_sha256": "b6fc9f160aa387c9a3d1fe9f6b6b90f9a224e2e1cd61eea659490ec964070508",
+          "n_rows": 8,
+          "values_sha256": "a20a2a6e0e55c62454f03611603bca84296b6901a21c88b278c8d564a100dbd4",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:29Z",
+                "et": "2026-12-15T08:50:29-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 4,
+              "rows_after": 4,
+              "rows_matched": 4,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 4,
+              "rows_after": 4,
+              "rows_matched": 4,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; 4/4 morning rows found, 0 changed"
+        },
+        {
+          "target": "O3_coops_window",
+          "source_id": "O3",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:24Z",
+            "et": "2026-12-15T08:53:24-05:00"
+          },
+          "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?begin_date=20261215%2012:06&end_date=20261215%2013:12&station=8410140&product=water_level&datum=MLLW&time_zone=gmt&units=metric&format=json&application=SZL_YARQA_demo",
+          "window": [
+            "2026-12-15 12:06",
+            "2026-12-15 13:12"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 991,
+          "payload_sha256": "1f85c3fd05d43251778279609edfe0b67b835d790a3ae8fb71d5d186d8944e6a",
+          "n_rows": 12,
+          "values_sha256": "aa6394b825b48f7fe042719fa574545601e5ab2e0f1f83cb4860e5845e428964",
+          "redistribute": "yes",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:29Z",
+                "et": "2026-12-15T08:50:29-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": []
+            },
+            "vs_morning_sample": {
+              "rows_before": 12,
+              "rows_after": 12,
+              "rows_matched": 12,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": [],
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; 12/12 morning rows found, 0 changed"
+        },
+        {
+          "target": "P1_iwls_window",
+          "source_id": "P1",
+          "retrieved": {
+            "utc": "2026-12-15T13:53:24Z",
+            "et": "2026-12-15T08:53:24-05:00"
+          },
+          "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc21f/data?time-series-code=wlo&from=2026-12-15T13%3A12%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+          "window": [
+            "2026-12-15T13:12:00Z",
+            "2026-12-15T13:19:00Z"
+          ],
+          "ok": true,
+          "http_status": 200,
+          "bytes": 1016,
+          "payload_sha256": "a938b99648338b71e00717820a4d70306eee4e482330ff05a3d7a0c24be2ee34",
+          "n_rows": 8,
+          "values_sha256": "71189470b1881233249975b4436704d5e0e55cfb4cffe34ded893f4c42faec17",
+          "redistribute": "no",
+          "comparisons": {
+            "vs_previous_watch": {
+              "previous_retrieved": {
+                "utc": "2026-12-15T13:50:29Z",
+                "et": "2026-12-15T08:50:29-05:00"
+              },
+              "bytes_changed": false,
+              "values_changed": false,
+              "rows_before": 8,
+              "rows_after": 8,
+              "rows_matched": 8,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": "withheld (redistribute != yes)"
+            },
+            "vs_morning_sample": {
+              "rows_before": 8,
+              "rows_after": 8,
+              "rows_matched": 8,
+              "rows_only_before": 0,
+              "rows_only_after": 0,
+              "rows_changed": 0,
+              "examples": "withheld (redistribute != yes)",
+              "note": "morning sample held at most 8-12 rows of this window; only those rows can be compared"
+            }
+          },
+          "verdict": "bytes identical, parsed values identical vs previous watch; 8/8 morning rows found, 0 changed"
+        }
+      ],
+      "claims": "re-fetch of fixed windows; reports only changes actually observed in bytes or parsed values. Bounded research prototype.",
+      "public_sha256": "3f83ba4bef0420578c681b966016a223bec83648b70a2ab46f9c043ec09d022e"
+    }
+  ],
+  "version": "revision-watch 0.1 (2026-12-15)",
+  "note": "last 20 revision-watch runs; values of non-redistributable sources removed"
+}
