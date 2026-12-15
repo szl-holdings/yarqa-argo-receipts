@@ -1,0 +1,8 @@
+.venv
+.venv312
+runs
+logs
+screenshots
+__pycache__
+.pytest_cache
+.git

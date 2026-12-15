@@ -1,0 +1,9 @@
+yarqa-argo-receipts — Argo / YARQA-ATTN CPU provenance + retrieval research prototype
+Copyright 2026 SZL Holdings. Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components included in this repository:
+- vendor/yarqa_attn: SZL YARQA-ATTN v0 kernel, github.com/szl-holdings/YARQA-ATTN @ 370f399, Apache-2.0 (see vendor/yarqa_attn/LICENSE, NOTICE).
+- webui/static/vendor/three: three.js r183 (three@0.183.0) and selected addons, MIT License (see webui/static/vendor/three/LICENSE).
+- webui/static/brand: SZL brand assets from github.com/szl-holdings/szl-brand, CC BY 4.0 (see webui/static/brand/ATTRIBUTION.md).
+- data/: Argo GDAC profile files for float WMO 1900379. These data were collected and made freely available by the
+  International Argo Program and the national programs that contribute to it. https://doi.org/10.17882/42182 (CC BY 4.0).

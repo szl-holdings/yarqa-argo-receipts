@@ -1,0 +1,187 @@
+{
+ "description": "Fixed query/relevance set declared before running any ranker. Same 13 specifications as the yarqa argo_student_lab fixture (8 positive, 5 negative). Identifier-style queries: a teaching fixture, not a scientific question set.",
+ "queries": [
+  {
+   "id": "Q01",
+   "text": "temperature at cycle 50 level 0",
+   "tokens": [
+    "cycle_50",
+    "level_0",
+    "temperature"
+   ],
+   "cycle": 50,
+   "level": 0,
+   "variable": "temperature",
+   "expected": "1900379:50:0",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q02",
+   "text": "pressure at cycle 50 level 5",
+   "tokens": [
+    "cycle_50",
+    "level_5",
+    "pressure"
+   ],
+   "cycle": 50,
+   "level": 5,
+   "variable": "pressure",
+   "expected": "1900379:50:5",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q03",
+   "text": "salinity at cycle 50 level 12",
+   "tokens": [
+    "cycle_50",
+    "level_12",
+    "salinity"
+   ],
+   "cycle": 50,
+   "level": 12,
+   "variable": "salinity",
+   "expected": "1900379:50:12",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q04",
+   "text": "temperature at cycle 50 level 23",
+   "tokens": [
+    "cycle_50",
+    "level_23",
+    "temperature"
+   ],
+   "cycle": 50,
+   "level": 23,
+   "variable": "temperature",
+   "expected": "1900379:50:23",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q05",
+   "text": "pressure at cycle 50 level 27",
+   "tokens": [
+    "cycle_50",
+    "level_27",
+    "pressure"
+   ],
+   "cycle": 50,
+   "level": 27,
+   "variable": "pressure",
+   "expected": "1900379:50:27",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q06",
+   "text": "salinity at cycle 50 level 39",
+   "tokens": [
+    "cycle_50",
+    "level_39",
+    "salinity"
+   ],
+   "cycle": 50,
+   "level": 39,
+   "variable": "salinity",
+   "expected": "1900379:50:39",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q07",
+   "text": "temperature at cycle 50 level 46",
+   "tokens": [
+    "cycle_50",
+    "level_46",
+    "temperature"
+   ],
+   "cycle": 50,
+   "level": 46,
+   "variable": "temperature",
+   "expected": "1900379:50:46",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q08",
+   "text": "salinity at cycle 50 level 53",
+   "tokens": [
+    "cycle_50",
+    "level_53",
+    "salinity"
+   ],
+   "cycle": 50,
+   "level": 53,
+   "variable": "salinity",
+   "expected": "1900379:50:53",
+   "note": "positive: admitted level exists"
+  },
+  {
+   "id": "Q09",
+   "text": "temperature at cycle 1 level 0",
+   "tokens": [
+    "cycle_1",
+    "level_0",
+    "temperature"
+   ],
+   "cycle": 1,
+   "level": 0,
+   "variable": "temperature",
+   "expected": null,
+   "note": "negative: profile abstains under policy"
+  },
+  {
+   "id": "Q10",
+   "text": "pressure at cycle 2 level 0",
+   "tokens": [
+    "cycle_2",
+    "level_0",
+    "pressure"
+   ],
+   "cycle": 2,
+   "level": 0,
+   "variable": "pressure",
+   "expected": null,
+   "note": "negative: profile abstains under policy"
+  },
+  {
+   "id": "Q11",
+   "text": "salinity at cycle 10 level 0",
+   "tokens": [
+    "cycle_10",
+    "level_0",
+    "salinity"
+   ],
+   "cycle": 10,
+   "level": 0,
+   "variable": "salinity",
+   "expected": null,
+   "note": "negative: profile abstains under policy"
+  },
+  {
+   "id": "Q12",
+   "text": "temperature at cycle 20 level 0",
+   "tokens": [
+    "cycle_20",
+    "level_0",
+    "temperature"
+   ],
+   "cycle": 20,
+   "level": 0,
+   "variable": "temperature",
+   "expected": null,
+   "note": "negative: profile abstains under policy"
+  },
+  {
+   "id": "Q13",
+   "text": "pressure at cycle 50 level 54",
+   "tokens": [
+    "cycle_50",
+    "level_54",
+    "pressure"
+   ],
+   "cycle": 50,
+   "level": 54,
+   "variable": "pressure",
+   "expected": null,
+   "note": "negative: level 54 does not exist (54 levels, 0-53)"
+  }
+ ]
+}

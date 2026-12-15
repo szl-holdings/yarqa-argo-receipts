@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-surface="dark">
+<head>
+<meta charset="utf-8">
+<title>Argo receipts · YARQA-ATTN CPU research prototype · SZL Holdings</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/static/brand/szl-orbit-holo.svg">
+<link rel="stylesheet" href="/static/brand/szl-tokens.css">
+<link rel="stylesheet" href="/static/holo.css">
+<script type="importmap">{"imports":{"three":"/static/vendor/three/three.module.min.js","three/addons/":"/static/vendor/three/addons/"}}</script>
+</head>
+<body>
+<div class="scan" aria-hidden="true"></div>
+<header class="top">
+  <img src="/static/brand/szl-orbit-holo.svg" alt="SZL Holdings" class="logo">
+  <div class="titles">
+    <h1>Argo receipts <span class="dim">·</span> YARQA-ATTN</h1>
+    <div class="sub" id="ds">loading dataset record…</div>
+  </div>
+  <div class="chips" id="chips"></div>
+</header>
+<div class="scope" id="scope">Bounded CPU research prototype.</div>
+
+<main>
+  <section class="hero">
+    <div class="holo panel" id="holoPanel">
+      <div class="panel-h"><span class="tag">REAL</span><h2>Float <span id="wmo">—</span> · five profiles in depth / lat / lon</h2>
+        <div class="right"><button class="ghost" id="spin" aria-pressed="true">auto-rotate</button><button class="ghost" id="reset">reset view</button></div></div>
+      <div id="stage3d" class="stage3d" aria-label="3D view of admitted and rejected Argo levels"></div>
+      <div class="legend" id="legend"></div>
+      <div class="hint" id="hint">drag to orbit · scroll to zoom · click a point for its provenance</div>
+    </div>
+    <div class="console panel">
+      <div class="panel-h"><span class="tag">QUERY</span><h2>Ask the fixed query set</h2></div>
+      <div class="qrow"><input id="q" type="text" placeholder="e.g. temperature at cycle 50 level 23" autocomplete="off"><button class="primary" id="go">Search</button></div>
+      <div class="note">The 13 queries were declared before any ranker ran (8 positive, 5 negative). A lane answers only if its top hit is exactly the requested float / cycle / level; otherwise it abstains.</div>
+      <div class="qchips" id="qchips"></div>
+      <div class="answers" id="answers"><div class="empty">Pick a query.</div></div>
+    </div>
+  </section>
+
+  <section class="panel loop-panel" id="loopPanel">
+    <div class="panel-h"><span class="tag">LOOP</span><h2>Loop view · one loop shown three ways, on the stages this demo already runs</h2>
+      <div class="right"><button class="primary" id="closeLoop">Close the loop: replay · tamper · resume</button></div></div>
+    <div class="loopwrap"><div class="loopring" id="loopRing"></div><div class="loopcards" id="loopCards"></div></div>
+    <div class="loopcaps" id="loopCaps"></div>
+    <div class="note">Station labels only: no stage was added and nothing here is a new claim. Every state, count and hash is read from the recorded receipt bundle (<code>/api/loop</code>) or from live checks on this machine. Bounded CPU research prototype on public Argo data; not validation, not production.</div>
+  </section>
+
+  <section class="panel rail-panel">
+    <div class="panel-h"><span class="tag">RECEIPT</span><h2>Pipeline stages and their recorded output hashes</h2>
+      <div class="right"><button class="primary" id="live">Run live pipeline</button></div></div>
+    <div class="rail" id="rail"></div>
+    <div class="note" id="liveNote">"Run live" re-runs all seven stages in a fresh temporary directory on this server and lights each stage as it finishes, comparing its hash with the recorded receipt.</div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-h"><span class="tag">LANES</span><h2>Side by side: exact lookup · BM25 · YARQA-ATTN 1 / 2 / 4 canals</h2></div>
+    <div class="lanes" id="lanes"><div class="empty">Run a query to see every lane's top hits.</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="panel-h"><span class="tag">LINEAGE</span><h2>Provenance trail of the selected record</h2></div>
+      <div id="lineage" class="lineage"><div class="empty">Click a hit or a point in the 3D view.</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span class="tag">CHECK</span><h2>YARQA-ATTN kernel vs independent NumPy reference</h2></div>
+      <div id="cross"><div class="empty">Run a query.</div></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <div class="panel-h"><span class="tag">MEASURED</span><h2>Fixed-query evaluation (from the receipt bundle)</h2></div>
+      <div id="metrics"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-h"><span class="tag">VERIFY</span><h2>Receipt bundle, clean replay, tamper test</h2></div>
+      <div class="hash-line">deterministic_sha256 <code id="sha">—</code></div>
+      <div class="btns"><button class="primary" id="replay">Clean replay</button><button id="tamper">Tamper test</button>
+        <button id="view">View receipt JSON</button><a class="btn" href="/api/receipt/download">Download receipt</a></div>
+      <div id="verifyOut" class="verify"></div>
+      <pre id="rjson" hidden></pre>
+    </div>
+  </section>
+  <div id="extensions" class="ext" hidden></div>
+</main>
+<footer class="foot" id="foot"></footer>
+<script type="module" src="/static/holo.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{
+ "manifest_version": 1,
+ "dataset": {
+  "name": "Argo float and profile data (GDAC), float WMO 1900379, delayed-mode profile files D1900379_{001,002,010,020,050}.nc",
+  "provider": "International Argo Program via Argo GDAC (Ifremer/Coriolis mirror)",
+  "doi": "https://doi.org/10.17882/42182",
+  "license": "CC BY 4.0 (as listed on the SEANOE DOI landing page https://www.seanoe.org/data/00311/42182/)",
+  "citation": "Argo (2000). Argo float data and metadata from Global Data Assembly Centre (Argo GDAC). SEANOE. https://doi.org/10.17882/42182",
+  "acknowledgement": "These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). The Argo Program is part of the Global Ocean Observing System.",
+  "selection": "Convenience sample: the same five files used in the 10 Dec 2026 pre-read. Profile index 0 only. Not a representative or population sample.",
+  "snapshot_note": "Files fetched live from the GDAC on the date below; for a course, freeze a dated monthly GDAC snapshot (DOI version) instead."
+ },
+ "permission": {
+  "status": "public_open_with_citation",
+  "basis": "Argo data are freely available; reuse with citation of the Argo DOI. Course use beyond this demo should be confirmed with Dalhousie/DeepSense."
+ },
+ "retrieved_utc": "2026-12-15T02:51:53Z",
+ "files": [
+  {
+   "name": "D1900379_001.nc",
+   "source_url": "https://data-argo.ifremer.fr/dac/coriolis/1900379/profiles/D1900379_001.nc",
+   "sha256": "b3b9678d9dc45e4d92ae965d59d346a4534324cf2cc1b67a0d22f8e28597d1d2",
+   "bytes": 25972,
+   "http_last_modified": "Thu, 08 Feb 2018 09:05:11 GMT",
+   "http_etag": "\"6574-564afb5927832\"",
+   "retrieved_http_date": "Tue, 15 Dec 2026 02:51:53 GMT"
+  },
+  {
+   "name": "D1900379_002.nc",
+   "source_url": "https://data-argo.ifremer.fr/dac/coriolis/1900379/profiles/D1900379_002.nc",
+   "sha256": "9f57afab6980b3c701f8cfea0c296caa8a5a7d5af943ecbf814d604513a29bb2",
+   "bytes": 24532,
+   "http_last_modified": "Thu, 08 Feb 2018 09:05:13 GMT",
+   "http_etag": "\"5fd4-564afb5a9ad8f\"",
+   "retrieved_http_date": "Tue, 15 Dec 2026 02:51:53 GMT"
+  },
+  {
+   "name": "D1900379_010.nc",
+   "source_url": "https://data-argo.ifremer.fr/dac/coriolis/1900379/profiles/D1900379_010.nc",
+   "sha256": "e19401c27518989de573e2e6474c510c73b6e4e203e1227748bb24152b1519a0",
+   "bytes": 29228,
+   "http_last_modified": "Thu, 08 Feb 2018 09:05:21 GMT",
+   "http_etag": "\"722c-564afb626d051\"",
+   "retrieved_http_date": "Tue, 15 Dec 2026 02:51:54 GMT"
+  },
+  {
+   "name": "D1900379_020.nc",
+   "source_url": "https://data-argo.ifremer.fr/dac/coriolis/1900379/profiles/D1900379_020.nc",
+   "sha256": "4b901ec391f9ba86f7bdce09cd0b9e97c9f3207e1dd286583d69ac9aa9a5ea97",
+   "bytes": 37204,
+   "http_last_modified": "Thu, 08 Feb 2018 09:05:33 GMT",
+   "http_etag": "\"9154-564afb6df986c\"",
+   "retrieved_http_date": "Tue, 15 Dec 2026 02:51:55 GMT"
+  },
+  {
+   "name": "D1900379_050.nc",
+   "source_url": "https://data-argo.ifremer.fr/dac/coriolis/1900379/profiles/D1900379_050.nc",
+   "sha256": "1debac80d78f08849672eafd0634b6a3ea8673dabd7d04c017d54ebcb0638c92",
+   "bytes": 21040,
+   "http_last_modified": "Thu, 08 Feb 2018 09:06:02 GMT",
+   "http_etag": "\"5230-564afb89af314\"",
+   "retrieved_http_date": "Tue, 15 Dec 2026 02:51:56 GMT"
+  }
+ ]
+}
