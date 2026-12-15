@@ -81,6 +81,20 @@ def sha256(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def _ssl_context():
+    """TLS verification stays on. Prefer certifi's current Mozilla CA bundle: slim container images can ship an older
+    system bundle that lacks newer roots (e.g. DFO's api-proxy chain ends at Sectigo Public Server Authentication Root R46)."""
+    import ssl
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:  # noqa: BLE001
+        return ssl.create_default_context()
+
+
+_SSL = _ssl_context()
+
+
 class Session:
     """Records every HTTP request a connector makes."""
     def __init__(self):
@@ -96,7 +110,7 @@ class Session:
         t0 = time.time()
         req = urllib.request.Request(full, headers={"User-Agent": UA})
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=timeout, context=_SSL) as r:
                 body = r.read(max_bytes + 1)
                 status_, ctype = r.status, r.headers.get("Content-Type")
         except Exception as e:  # noqa: BLE001
@@ -357,11 +371,20 @@ def fetch(sid: str) -> dict:
         (d / "latest.bin").write_bytes(s.payloads[-1])
         _write(d / "latest.json", rec)
     except Exception as e:  # noqa: BLE001
-        prev = CACHE / sid / "latest.json"
+        prev, old = CACHE / sid / "latest.json", None
         if prev.exists():
             old = json.loads(prev.read_text())
-            old.update({"served_from_cache": True, "cache_original_retrieved": old.get("retrieved"),
-                        "cache_original_payload_sha256": old.get("payload_sha256"), "live_error": str(e)[:300], "live_attempt": ts, "live_attempt_requests": s.requests})
+        else:  # fresh install / container: fall back to the last good published receipt instead of overwriting it
+            pp = PUBLISH / "receipts" / f"{sid}.json"
+            if pp.exists():
+                o = json.loads(pp.read_text())
+                if o.get("ok"):
+                    old = o
+        if old is not None:
+            old.update({"served_from_cache": True,
+                        "cache_original_retrieved": old.get("cache_original_retrieved") or old.get("retrieved"),
+                        "cache_original_payload_sha256": old.get("cache_original_payload_sha256") or old.get("payload_sha256"),
+                        "live_error": str(e)[:300], "live_attempt": ts, "live_attempt_requests": s.requests})
             rec = old
         else:
             rec.update({"ok": False, "served_from_cache": False, "error": str(e)[:300], "requests": s.requests})

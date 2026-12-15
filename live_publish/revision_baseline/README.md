@@ -1,0 +1,1 @@
+Pinned revision-watch baseline: copies of the 2026-12-15 morning live receipts for the watched publishable sources (J1, E1, J4, E5, E2, E4, O3). The live lane never writes here, so the watched files and windows stay fixed. P1 (CHS, not redistributable) is watched on local installs only.

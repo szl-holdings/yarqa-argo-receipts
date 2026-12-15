@@ -50,8 +50,12 @@ async function search(q) {
   renderAnswers(r); renderLanes(r); renderCross(r);
   const tops = LANE_ORDER.map((l) => (r.lanes[l] || [])[0]).filter(Boolean).map((h) => h.doc_id);
   S.view?.highlight(tops);
-  const first = LANE_ORDER.map((l) => (r.lanes[l] || [])[0]).find(Boolean);
-  if (first) select(first.doc_id); else { $("lineage").innerHTML = `<div class="empty">No admitted record matches this query. Every lane abstains rather than substituting a value.</div>`; S.view?.select(null); }
+  // Show provenance only for a record that some lane actually answered with. When every lane abstains, say so and do
+  // not pre-select a nearby top hit (it could be mistaken for a substituted answer); clicking a hit or a 3D point still
+  // shows that record's trail.
+  const answered = LANE_ORDER.map((l) => r.answers?.[l]).find((a) => a && typeof a === "object");
+  if (answered) select(answered.doc_id);
+  else { document.querySelectorAll(".hit").forEach((h) => h.classList.remove("sel")); $("lineage").innerHTML = `<div class="empty"><b>No admitted record answered this query.</b> Every lane abstained, so no value is shown or substituted. The ranked hits above are not answers; click one, or a point in the 3D view, to inspect that record's provenance.</div>`; S.view?.select(null); }
 }
 
 function answerText(a) {

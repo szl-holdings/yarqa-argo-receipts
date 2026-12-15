@@ -8,7 +8,7 @@ RUN mkdir -p /home/user/app && chown -R user:user /home/user
 WORKDIR /home/user/app
 COPY --chown=user requirements.txt .
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch==2.15.0+cpu \
- && pip install --no-cache-dir numpy==2.5.5 netCDF4==1.7.5.1.post1 cftime==1.6.6.1 fastapi==0.168.1 uvicorn==0.57.0 pytest==9.2.0 tzdata==2026.6
+ && pip install --no-cache-dir numpy==2.5.5 netCDF4==1.7.5.1.post1 cftime==1.6.6.1 fastapi==0.168.1 uvicorn==0.57.0 pytest==9.2.0 tzdata==2026.6 certifi==2026.11.20
 COPY --chown=user . .
 USER user
 # Public deployment: the live lane withholds values from sources with redistribute != yes (see README_LIVE.md).

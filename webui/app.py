@@ -405,6 +405,9 @@ def live_fetch_all():
                 "ok": [r["id"] for r in recs if r.get("ok") and not r.get("served_from_cache")],
                 "cache": [r["id"] for r in recs if r.get("served_from_cache")],
                 "failed": [r["id"] for r in recs if r.get("ok") is False and not r.get("skipped")],
+                "errors": {r["id"]: (r.get("live_error") or r.get("error") or "")[:240] for r in recs
+                           if (r.get("ok") is False and not r.get("skipped")) or r.get("served_from_cache")},
+                "cache_original": {r["id"]: r.get("cache_original_retrieved") for r in recs if r.get("served_from_cache")},
                 "skipped": [r["id"] for r in recs if r.get("skipped")]}
     finally:
         _LIVE_LOCK.release()

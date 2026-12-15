@@ -94,6 +94,7 @@
     <div class="panel">
       <div class="panel-h"><span class="tag">VERIFY</span><h2>Receipt bundle, clean replay, tamper test</h2></div>
       <div class="hash-line">deterministic_sha256 <code id="sha">—</code></div>
+      <div class="note" id="platformNote">This fingerprint reproduces on the same platform with the same pinned software (this deployment: Linux x86-64, Python 3.12.10, torch 2.15.0+cpu, numpy 2.5.5). A Windows run of the same code gives a different fingerprint (<code>17faab61…</code>) because the attention kernel's float32 output differs in its last bits between platforms; all rankings, scores (6 dp) and metrics match, and each platform replays its own receipt exactly.</div>
       <div class="btns"><button class="primary" id="replay">Clean replay</button><button id="tamper">Tamper test</button>
         <button id="view">View receipt JSON</button><a class="btn" href="/api/receipt/download">Download receipt</a></div>
       <div id="verifyOut" class="verify"></div>

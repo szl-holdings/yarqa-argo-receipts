@@ -38,9 +38,16 @@ def _h(obj) -> str:
     return hashlib.sha256(json.dumps(obj, sort_keys=True, default=str).encode()).hexdigest()
 
 
+BASELINE_DIR_NAME = "revision_baseline"
+
+
 def _morning(sid):
-    """Baseline sample: the published receipt (same on every install, incl. the Space) when it carries values,
-    else the frozen first local fetch, else the latest local fetch."""
+    """Baseline sample. First the pinned baseline committed in live_publish/revision_baseline/ (the 2026-12-15 morning
+    receipts; never written by the live lane, so a later "Fetch all" cannot move the watched files or windows), then the
+    published receipt when it carries values, else the frozen first local fetch, else the latest local fetch."""
+    pin = lc.PUBLISH / BASELINE_DIR_NAME / f"{sid}.json"
+    if pin.exists():
+        return json.loads(pin.read_text())
     pub = lc.PUBLISH / "receipts" / f"{sid}.json"
     if pub.exists():
         r = json.loads(pub.read_text())
@@ -227,6 +234,20 @@ def _load_prev(key):
     return json.loads(lines[-1]) if lines else None
 
 
+def _load_prev_published(tgt):
+    """Previous watch from the published history (hashes only) when this install has no local history, e.g. a fresh
+    container. Only a run of the same target with the same window/file counts."""
+    hist = lc.PUBLISH / "revision_watch.json"
+    if not hist.exists():
+        return None
+    for run_ in reversed(json.loads(hist.read_text()).get("runs") or []):
+        for t in run_.get("targets") or []:
+            if (t.get("target") == tgt["key"] and t.get("ok") and t.get("payload_sha256") and t.get("values_sha256")
+                    and list(t.get("window") or []) == list(tgt["window"])):
+                return t
+    return None
+
+
 def run(include_restricted=True, write=True):
     from .compare import _public_env
     if _public_env():
@@ -244,8 +265,16 @@ def run(include_restricted=True, write=True):
             results.append({"target": sid, "source_id": sid, "ok": False, "error": f"no fixed window could be built from the morning sample: {e}"})
             continue
         prev = _load_prev(tgt["key"])
+        if prev and list(prev.get("window") or []) != list(tgt["window"]):
+            prev = None  # a different file/window is not the same request; never compare across targets
         ob = observe(tgt)
         cmp = {}
+        pub_prev = None if prev else _load_prev_published(tgt)
+        if ob.get("ok") and pub_prev:
+            cmp["vs_previous_watch"] = {"previous_retrieved": pub_prev["retrieved"], "previous_source": "published watch history (hashes only)",
+                                        "bytes_changed": pub_prev["payload_sha256"] != ob["payload_sha256"],
+                                        "values_changed": pub_prev["values_sha256"] != ob["values_sha256"],
+                                        "rows_changed": None, "rows_only_after": None, "rows_only_before": None}
         if ob.get("ok") and prev and prev.get("ok"):
             cmp["vs_previous_watch"] = {"previous_retrieved": prev["retrieved"], "bytes_changed": prev["payload_sha256"] != ob["payload_sha256"],
                                         "values_changed": _canon(prev["_cols"], prev["_rows"]) != ob["values_sha256"],
@@ -286,9 +315,16 @@ def _verdict(ob, cmp):
     parts = []
     v = cmp.get("vs_previous_watch")
     if v:
-        parts.append(("bytes changed" if v["bytes_changed"] else "bytes identical") + ", "
-                     + ("values changed (%d keys changed, %d added, %d removed)" % (v["rows_changed"], v["rows_only_after"], v["rows_only_before"])
-                        if v["values_changed"] else "parsed values identical") + " vs previous watch")
+        if v["values_changed"] and v.get("rows_changed") is None:
+            vals = "values changed (row detail unavailable: previous watch kept as hashes only)"
+        elif v["values_changed"]:
+            vals = "values changed (%d keys changed, %d added, %d removed)" % (v["rows_changed"], v["rows_only_after"], v["rows_only_before"])
+        else:
+            vals = "parsed values identical"
+        pr = v.get("previous_retrieved")
+        when = pr.get("et") if isinstance(pr, dict) else None
+        parts.append(("bytes changed" if v["bytes_changed"] else "bytes identical") + ", " + vals + " vs previous watch"
+                     + (" of " + when if when else ""))
     else:
         parts.append("first watch observation (baseline)")
     m = cmp.get("vs_morning_payload")

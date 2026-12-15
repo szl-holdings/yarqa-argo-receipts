@@ -1,0 +1,159 @@
+{
+  "id": "O3",
+  "name": "NOAA CO-OPS water level - Eastport, ME (8410140), Bay of Fundy border",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:29Z",
+    "et": "2026-12-15T08:19:29-05:00"
+  },
+  "licence": "U.S. Government public domain (NOS disclaimer); attribution requested; preliminary data not QC'd",
+  "licence_url": "https://tidesandcurrents.noaa.gov/disclaimers.html",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "coops",
+    "station": "8410140",
+    "hours": 6
+  },
+  "values_published": true,
+  "provider": "NOAA NOS CO-OPS",
+  "fetch_scope": "observations",
+  "data_status": "preliminary, not QC'd",
+  "conditions": null,
+  "required_attribution": "Source: NOAA NOS CO-OPS (tidesandcurrents.noaa.gov). U.S. Government data, not subject to copyright; preliminary values not quality controlled.",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?range=6&station=8410140&product=water_level&datum=MLLW&time_zone=gmt&units=metric&format=json&application=SZL_YARQA_research_prototype",
+      "params": {
+        "range": 6,
+        "station": "8410140",
+        "product": "water_level",
+        "datum": "MLLW",
+        "time_zone": "gmt",
+        "units": "metric",
+        "format": "json",
+        "application": "SZL_YARQA_research_prototype"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 4504,
+      "sha256": "079871bf10f0cd5019593f2f9c0cd05a9e8f45704d5b594e5f14c62f9f66878b",
+      "elapsed_s": 0.18
+    }
+  ],
+  "payload_sha256": "079871bf10f0cd5019593f2f9c0cd05a9e8f45704d5b594e5f14c62f9f66878b",
+  "units": {
+    "water_level": "m above MLLW",
+    "quality": "p = preliminary (not QC'd), v = verified"
+  },
+  "identifiers": {
+    "id": "8410140",
+    "name": "Eastport",
+    "lat": "44.9046",
+    "lon": "-66.9829"
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time_gmt",
+      "water_level",
+      "sigma",
+      "flags",
+      "quality"
+    ],
+    "rows": [
+      [
+        "2026-12-15 12:06",
+        "2.113",
+        "0.018",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:12",
+        "2.03",
+        "0.017",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:18",
+        "1.955",
+        "0.015",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:24",
+        "1.883",
+        "0.018",
+        "0,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:30",
+        "1.812",
+        "0.017",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:36",
+        "1.736",
+        "0.015",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:42",
+        "1.659",
+        "0.014",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:48",
+        "1.594",
+        "0.012",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 12:54",
+        "1.536",
+        "0.014",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 13:00",
+        "1.475",
+        "0.013",
+        "0,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 13:06",
+        "1.428",
+        "0.012",
+        "1,0,0,0",
+        "p"
+      ],
+      [
+        "2026-12-15 13:12",
+        "1.368",
+        "0.012",
+        "1,0,0,0",
+        "p"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "4870e3a62b817f66b4861dc17e53d3bad300c43e236ec31c6fe1c0f78a65bf32"
+}

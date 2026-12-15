@@ -29,7 +29,7 @@ function render(r){
   const banner = r.values_withheld ? '<div class="warn">VALUES WITHHELD · redistribute = '+esc(s.redistribute)+'. This public deployment shows provenance and hashes only; measured values are displayed only on a local install.</div>'
               : r.local_only ? '<div class="warn">LOCAL ONLY · redistribute = '+esc(s.redistribute)+'. Shown here for local research use; values are never written to the publishable tree (live_publish/ holds the receipt without values).</div>'
                               : '<div class="okb">Publishable with attribution · '+esc(s.licence)+'</div>';
-  const cache = r.served_from_cache ? '<div class="warn">Source unreachable just now ('+esc(r.live_error||"")+'); showing the last cached fetch.</div>' : "";
+  const cache = r.served_from_cache ? '<div class="warn">Source unreachable just now ('+esc(r.live_error||"")+'); showing the last good receipt'+(r.cache_original_retrieved?' from '+esc(etTime(r.cache_original_retrieved)):'')+'. It is not marked live.</div>' : "";
   $("liveDetail").innerHTML = '<h3>'+esc(r.id+" · "+r.name)+'</h3>'+banner+cache
     +'<div class="tw"><table class="lt small"><thead><tr>'+smp.columns.map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>'
     +smp.rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join("")+'</tr>').join("")+'</tbody></table></div>'
@@ -44,8 +44,8 @@ async function view(id){ try { render(await getJSON("/api/live/sample/"+id)); } 
 async function fetchOne(id){ $("liveDetail").innerHTML='<div class="dim" role="status">fetching '+esc(id)+' live…</div>'; document.querySelectorAll("button.lf").forEach(b=>busy(b,true)); try { render(await getJSON("/api/live/fetch/"+id,{method:"POST"})); } catch(e){ $("liveDetail").innerHTML='<div class="warn">'+esc(id)+' fetch failed: '+esc(e.message)+'</div>'; } load(); }
 $("liveAll").onclick = async ()=>{ const btn=$("liveAll"); if(btn.disabled) return; busy(btn,true); $("liveDetail").innerHTML='<div class="dim" role="status">fetching every allowed source (bounded requests, ~15–60 s)…</div>';
   let d; try { d = await getJSON("/api/live/fetch_all",{method:"POST"}); } catch(e){ $("liveDetail").innerHTML='<div class="warn">Fetch all failed: '+esc(e.message)+'</div>'; busy(btn,false); return; } busy(btn,false);
-  $("liveDetail").innerHTML='<div class="okb">live: '+esc((d.ok||[]).join(", "))+'</div>'+(d.cache&&d.cache.length?'<div class="warn">from cache: '+esc(d.cache.join(", "))+'</div>':'')
-    +(d.failed&&d.failed.length?'<div class="warn">failed: '+esc(d.failed.join(", "))+'</div>':'')+'<div class="dim">not fetched (blocked / unclear / needs key / not wired): '+esc((d.skipped||[]).join(", "))+'</div><div class="dim">live receipt index sha256 <code>'+esc(d.summary.index_sha256)+'</code></div>'; load(); };
+  $("liveDetail").innerHTML='<div class="okb">live: '+esc((d.ok||[]).join(", "))+'</div>'+(d.cache&&d.cache.length?'<div class="warn">live fetch failed; last good receipt kept: '+d.cache.map(i=>esc(i)+' (receipt from '+esc(etTime((d.cache_original||{})[i])||"earlier")+'; reason: '+esc(((d.errors||{})[i]||"").slice(0,160))+')').join("; ")+'</div>':'')
+    +(d.failed&&d.failed.length?'<div class="warn">failed, no earlier receipt to keep: '+d.failed.map(i=>esc(i)+' ('+esc(((d.errors||{})[i]||"").slice(0,160))+')').join("; ")+'</div>':'')+'<div class="dim">not fetched (blocked / unclear / needs key / not wired): '+esc((d.skipped||[]).join(", "))+'</div><div class="dim">live receipt index sha256 <code>'+esc(d.summary.index_sha256)+'</code></div>'; load(); };
 load();
 // deep link: /#live=E5 opens that source's latest sample
 const m = location.hash.match(/^#live=([A-Z]\d+)$/);

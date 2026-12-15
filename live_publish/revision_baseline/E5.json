@@ -1,0 +1,207 @@
+{
+  "id": "E5",
+  "name": "Bedford Basin Time Series - Dalhousie CEOTR (HYP Level 2 binned)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "CC BY 4.0 (HYP L2 set only)",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://ceotr.ocean.dal.ca/erddap",
+    "dataset": "new_bb1_hyp_level2_binned",
+    "window": "7days"
+  },
+  "values_published": true,
+  "provider": "Dalhousie CEOTR",
+  "fetch_scope": "observations",
+  "data_status": "Level 2 binned",
+  "conditions": null,
+  "required_attribution": "Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); values truncated/reformatted by SZL (changes made).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://ceotr.ocean.dal.ca/erddap/info/new_bb1_hyp_level2_binned/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 38971,
+      "sha256": "14495868be7fc91b274e7c4cd2c3da60ae8037ec35c448937d9fc3e98373b62c",
+      "elapsed_s": 0.15
+    },
+    {
+      "url": "https://ceotr.ocean.dal.ca/erddap/tabledap/new_bb1_hyp_level2_binned.csv?time,latitude,longitude,depth,station_id,sea_water_temperature,sea_surface_temperature,sea_water_practical_salinity&time%3E=max(time)-7days&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 1235,
+      "sha256": "02bbb9b2fce5309ce5b5e8f0272a3b2e157232bcdf384e00959d32f64042c384",
+      "elapsed_s": 0.17
+    }
+  ],
+  "payload_sha256": "169b9bdc5c180fa1542c44876986ed14c3a0f15afa9d502cbf1672e6e9d89563",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "depth": "m",
+    "station_id": "",
+    "sea_water_temperature": "degree_Celsius",
+    "sea_surface_temperature": "degree_Celsius",
+    "sea_water_practical_salinity": "PSU"
+  },
+  "identifiers": {
+    "erddap": "https://ceotr.ocean.dal.ca/erddap",
+    "dataset_id": "new_bb1_hyp_level2_binned",
+    "title": "Bedford Basin HYP Level 2 Binned",
+    "institution": "MEOPAR, OFI",
+    "time_coverage_end": "2026-12-10T13:52:23Z"
+  },
+  "licence_attribute_at_fetch": "Creative Commons Attribution 4.0 Attribution https://creativecommons.org/licenses/by/4.0/",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "station_id",
+      "sea_water_temperature",
+      "sea_surface_temperature",
+      "sea_water_practical_salinity"
+    ],
+    "rows": [
+      [
+        "2026-12-10T13:39:36Z",
+        "44.693905",
+        "-63.638893",
+        "1.0",
+        "bb1",
+        "6.921999931335449",
+        "6.09",
+        "28.844491580106748"
+      ],
+      [
+        "2026-12-10T13:39:38Z",
+        "44.694",
+        "-63.63854",
+        "1.5",
+        "bb1",
+        "7.01200008392334",
+        "6.09",
+        "29.060996681742218"
+      ],
+      [
+        "2026-12-10T13:39:39Z",
+        "44.694",
+        "-63.63854",
+        "2.0",
+        "bb1",
+        "7.164999961853027",
+        "6.09",
+        "29.419412383267"
+      ],
+      [
+        "2026-12-10T13:39:40Z",
+        "44.694",
+        "-63.63854",
+        "2.5",
+        "bb1",
+        "7.164999961853027",
+        "6.09",
+        "29.415751857476614"
+      ],
+      [
+        "2026-12-10T13:39:41Z",
+        "44.694",
+        "-63.63854",
+        "3.0",
+        "bb1",
+        "7.170000076293945",
+        "6.09",
+        "29.411896886425726"
+      ],
+      [
+        "2026-12-10T13:39:42Z",
+        "44.694",
+        "-63.63854",
+        "3.5",
+        "bb1",
+        "7.183000087738037",
+        "6.09",
+        "29.414732650709087"
+      ],
+      [
+        "2026-12-10T13:39:44Z",
+        "44.694",
+        "-63.63854",
+        "4.0",
+        "bb1",
+        "7.216000080108643",
+        "6.09",
+        "29.42653280949127"
+      ],
+      [
+        "2026-12-10T13:39:45Z",
+        "44.694",
+        "-63.63854",
+        "4.5",
+        "bb1",
+        "7.242000102996826",
+        "6.09",
+        "29.428629289956454"
+      ],
+      [
+        "2026-12-10T13:39:46Z",
+        "44.694",
+        "-63.63854",
+        "5.0",
+        "bb1",
+        "7.245999813079834",
+        "6.09",
+        "29.417219147851462"
+      ],
+      [
+        "2026-12-10T13:39:47Z",
+        "44.694",
+        "-63.63854",
+        "5.5",
+        "bb1",
+        "7.25600004196167",
+        "6.09",
+        "29.41302682068133"
+      ],
+      [
+        "2026-12-10T13:39:49Z",
+        "44.694",
+        "-63.63854",
+        "6.0",
+        "bb1",
+        "7.35699987411499",
+        "6.09",
+        "29.5229368889688"
+      ],
+      [
+        "2026-12-10T13:39:50Z",
+        "44.694",
+        "-63.63854",
+        "6.5",
+        "bb1",
+        "7.5914998054504395",
+        "6.09",
+        "29.624721411818214"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "1677a67b67af22c39d95d2e5095ec38538ea20f70a3004c82c7047dc74adce6a"
+}

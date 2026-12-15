@@ -1,0 +1,140 @@
+{
+  "id": "J4",
+  "name": "Argo floats from the JMA DAC at the Argo GDAC",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:29Z",
+    "et": "2026-12-15T08:19:29-05:00"
+  },
+  "licence": "CC BY 4.0 (Argo DOI 10.17882/42182)",
+  "licence_url": "https://doi.org/10.17882/42182",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "argo_gdac",
+    "dac": "jma"
+  },
+  "values_published": true,
+  "provider": "JMA / Argo GDAC (Ifremer)",
+  "fetch_scope": "observations",
+  "data_status": "real-time or adjusted per DATA_MODE",
+  "conditions": null,
+  "required_attribution": "These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). Argo GDAC, doi:10.17882/42182, CC BY 4.0.",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://data-argo.ifremer.fr/dac/jma/?C=M;O=D",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 404907,
+      "sha256": "4dab12dad6366086a0e88ce0c407b5a7b59c4ec547a2d7eff28c8ce3cb9a9204",
+      "elapsed_s": 15.58
+    },
+    {
+      "url": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/?C=M;O=D",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 5889,
+      "sha256": "4bd9d92fc93572d34dc7d8b9e5296f58e184d13da128638f1c7a5ad837a9b517",
+      "elapsed_s": 0.61
+    },
+    {
+      "url": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/R2904108_025.nc",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/x-netcdf",
+      "bytes": 37816,
+      "sha256": "37eb4447bf9cc8d65b5fab152f8b2d4fc2e9c8cf74e15c0bbf3d49e143585b54",
+      "elapsed_s": 0.69
+    }
+  ],
+  "payload_sha256": "2bfe3fbdf055e729b97ae0ef62bd462bf43b0b16e29cd521d414772b54843f11",
+  "units": {
+    "PRES": "decibar",
+    "TEMP": "degree_Celsius",
+    "PSAL": "psu"
+  },
+  "identifiers": {
+    "wmo": "2904108",
+    "cycle": 25,
+    "data_mode": "A",
+    "juld_utc": "2026-12-15T04:33:12Z",
+    "latitude": 31.148,
+    "longitude": 137.109,
+    "file": "https://data-argo.ifremer.fr/dac/jma/2904108/profiles/R2904108_025.nc",
+    "n_levels": 169,
+    "dac": "jma",
+    "doi": "10.17882/42182"
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "PRES",
+      "TEMP",
+      "PSAL"
+    ],
+    "rows": [
+      [
+        5.0,
+        22.704,
+        34.633
+      ],
+      [
+        6.9,
+        22.704,
+        34.633
+      ],
+      [
+        8.9,
+        22.703,
+        34.634
+      ],
+      [
+        11.0,
+        22.701,
+        34.634
+      ],
+      [
+        13.0,
+        22.701,
+        34.633
+      ],
+      [
+        15.0,
+        22.701,
+        34.634
+      ],
+      [
+        17.0,
+        22.7,
+        34.634
+      ],
+      [
+        19.0,
+        22.696,
+        34.634
+      ],
+      [
+        21.0,
+        22.697,
+        34.634
+      ],
+      [
+        23.0,
+        22.693,
+        34.635
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "80864da57e716e0ef732cdcf5bf7955a8fb497e65714c5fd473677c1cc040015"
+}
