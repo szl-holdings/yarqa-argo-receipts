@@ -6,7 +6,7 @@ colorTo: green
 sdk: docker
 app_port: 7860
 license: apache-2.0
-short_description: CPU provenance + replayable receipts on 5 public Argo profiles
+short_description: CPU provenance + replayable receipts, 5 Argo profiles
 pinned: false
 ---
 
