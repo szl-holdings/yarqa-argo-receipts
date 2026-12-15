@@ -73,6 +73,7 @@ def test_compare_never_publishes_restricted_values(tmp_path, monkeypatch):
     monkeypatch.setattr(lc, "CACHE", tmp_path / "cache")
     monkeypatch.setattr(lc, "PUBLISH", tmp_path / "publish")
     _fake_fetchers(monkeypatch)
+    monkeypatch.setattr(cmp, "_public_env", lambda: False)  # simulate a local install even inside the public Docker build
     full, pub = cmp.run(include_restricted=True, now=dt.datetime(2026, 12, 15, 12, tzinfo=dt.timezone.utc))
     local_text = (tmp_path / "cache" / "compare" / "latest.json").read_text()
     pub_text = (tmp_path / "publish" / "compare.json").read_text()
@@ -106,6 +107,19 @@ def test_public_mode_compare_does_not_fetch_chs(tmp_path, monkeypatch):
         {"source_id": "P1", "redistribute": "no", "summary": {"max": SENT}}]}})
     assert str(SENT) not in json.dumps(web.live_compare(), default=str)
     monkeypatch.setattr(web, "PUBLIC_MODE", False)
+
+
+def test_public_env_forces_restricted_off(tmp_path, monkeypatch):
+    monkeypatch.setattr(lc, "CACHE", tmp_path / "cache")
+    monkeypatch.setattr(lc, "PUBLISH", tmp_path / "publish")
+    _fake_fetchers(monkeypatch)
+
+    def boom(*a, **k):
+        raise AssertionError("CHS fetched although the environment is public")
+    monkeypatch.setattr(cmp, "charlottetown", boom)
+    monkeypatch.setenv("YARQA_PUBLIC", "1")
+    full, _ = cmp.run(include_restricted=True, now=dt.datetime(2026, 12, 15, 12, tzinfo=dt.timezone.utc))
+    assert full["include_restricted"] is False and str(SENT) not in json.dumps(full, default=str)
 
 
 def test_row_diff_identical_changed_and_nan():
