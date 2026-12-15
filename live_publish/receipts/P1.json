@@ -1,0 +1,156 @@
+{
+  "id": "P1",
+  "name": "CHS IWLS water levels - Charlottetown 01700, Souris 01650, Wood Islands 01680",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "CHS Licence Agreement (bespoke, not open)",
+  "licence_url": "https://tides.gc.ca/en/licence-agreement",
+  "live_fetch": "yes",
+  "redistribute": "no",
+  "connector": {
+    "kind": "iwls",
+    "stations": [
+      "01700",
+      "01650",
+      "01680"
+    ],
+    "series": "wlo",
+    "hours": 3
+  },
+  "values_published": false,
+  "provider": "Canadian Hydrographic Service (DFO)",
+  "fetch_scope": "observations",
+  "data_status": "real-time; qcFlagCode and reviewed flag per point",
+  "conditions": "Internal research display only. Showing CHS values to outside parties (live demo screen, screenshots, plots) may count as giving data to a third party under the CHS licence; confirm with CHS before external display.",
+  "required_attribution": null,
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations?code=01700",
+      "params": {
+        "code": "01700"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1019,
+      "sha256": "aca94bb100a8cce4ca5fc6dbdc67ceb802928a932d2d64ec7bdd79fad8888783",
+      "elapsed_s": 0.17
+    },
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc21f/data?time-series-code=wlo&from=2026-12-15T10%3A19%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+      "params": {
+        "time-series-code": "wlo",
+        "from": "2026-12-15T10:19:00Z",
+        "to": "2026-12-15T13:19:00Z"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 22799,
+      "sha256": "af904e99a87ddaa89110ad88327c233639422171c28a2b7a043e30b77de33f15",
+      "elapsed_s": 0.15
+    },
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations?code=01650",
+      "params": {
+        "code": "01650"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1009,
+      "sha256": "ddeabbd6f9bb33a7347567b6fa13b374be254ba89ecb717a2697ed9eadd45a3b",
+      "elapsed_s": 0.24
+    },
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc20f/data?time-series-code=wlo&from=2026-12-15T10%3A19%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+      "params": {
+        "time-series-code": "wlo",
+        "from": "2026-12-15T10:19:00Z",
+        "to": "2026-12-15T13:19:00Z"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 22802,
+      "sha256": "d41de1a88bc1a8cd5a18bc220e5ca95435e4a2f00c000f1f33112c57d67b4866",
+      "elapsed_s": 0.14
+    },
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations?code=01680",
+      "params": {
+        "code": "01680"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 1015,
+      "sha256": "cc6671f14d9c623d810a24c83edffea4697ac527365a98fe7403a7a3d55b9d41",
+      "elapsed_s": 0.22
+    },
+    {
+      "url": "https://api-iwls.dfo-mpo.gc.ca/api/v1/stations/5cebf1e33d0f4a073c4bc217/data?time-series-code=wlo&from=2026-12-15T10%3A19%3A00Z&to=2026-12-15T13%3A19%3A00Z",
+      "params": {
+        "time-series-code": "wlo",
+        "from": "2026-12-15T10:19:00Z",
+        "to": "2026-12-15T13:19:00Z"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 22800,
+      "sha256": "d94d1f0dae85be882286acab76e2f9fa0dd969802aea6e0e0b951a2c23763644",
+      "elapsed_s": 0.17
+    }
+  ],
+  "payload_sha256": "3886a4400857977dcf163acb09c58c18bafc095f308c3b410a8f5dd078c7ef05",
+  "units": {
+    "water_level": "m (chart datum per CHS station metadata)",
+    "eventDate_utc": "UTC"
+  },
+  "identifiers": {
+    "stations": [
+      {
+        "code": "01700",
+        "iwls_id": "5cebf1e33d0f4a073c4bc21f",
+        "name": "Charlottetown",
+        "lat": 46.23012108,
+        "lon": -63.1221766,
+        "operating": true
+      },
+      {
+        "code": "01650",
+        "iwls_id": "5cebf1e33d0f4a073c4bc20f",
+        "name": "Souris",
+        "lat": 46.349625,
+        "lon": -62.251762,
+        "operating": true
+      },
+      {
+        "code": "01680",
+        "iwls_id": "5cebf1e33d0f4a073c4bc217",
+        "name": "Wood Islands",
+        "lat": 45.952878,
+        "lon": -62.749395,
+        "operating": true
+      }
+    ],
+    "time_series": "wlo",
+    "window_utc": [
+      "2026-12-15T10:19:00+00:00",
+      "2026-12-15T13:19:00+00:00"
+    ]
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "status": "live_local_only",
+  "record_sha256": "faa996d88a25e3bf97aba9037607ba70c9455d6c6f498d3418cdc904e9be8288",
+  "values_withheld": "redistribute=no: values kept only in local live_cache/ (not publishable)"
+}

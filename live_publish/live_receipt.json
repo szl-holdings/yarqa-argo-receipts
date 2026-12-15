@@ -1,0 +1,226 @@
+{
+  "generated": {
+    "utc": "2026-12-15T13:19:45Z",
+    "et": "2026-12-15T08:19:45-05:00"
+  },
+  "argo_receipt_untouched": "runs/main/receipt_bundle.json is not read or written by the live lane",
+  "records": [
+    {
+      "id": "P1",
+      "status": "live_local_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "3886a4400857977dcf163acb09c58c18bafc095f308c3b410a8f5dd078c7ef05",
+      "record_sha256": "faa996d88a25e3bf97aba9037607ba70c9455d6c6f498d3418cdc904e9be8288"
+    },
+    {
+      "id": "P2",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "d9ec2567cbb6f019c4fc35697e98d29f34af2316914cce3b11f4f2b2b23cd7b2",
+      "record_sha256": "10b3e63b1a457ec065967e3769386518f33271e5c562c174d9cfc4935bf422b7"
+    },
+    {
+      "id": "P3",
+      "status": "live_local_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "2643548f3c0c063acdceb1fa05f23ff238cbc21487f994e79ea4646d34430a9b",
+      "record_sha256": "fa7cd1b62b80ea2f8937025a87a8d53c59378c6d9d3b350beaca71ed00837931"
+    },
+    {
+      "id": "P4",
+      "status": "needs_key",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    },
+    {
+      "id": "P5",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "062fc0760a9d9947f29922fb579839b5a88465dc8ffe5108c003db235c19a4df",
+      "record_sha256": "e4c88eeac46ca04ba5f2c28176658f1735e0b3fd7584a891ddd177e49c2f1a24"
+    },
+    {
+      "id": "E1",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "8fc2d467b8adb40dd7743c707e1c4e50efb1bae0b9ee6f0ef356bcb801e0a9f1",
+      "record_sha256": "056bd058d6d44217955d88f299643e6bd83e0c405ee83ea6591d427ddba45b18"
+    },
+    {
+      "id": "E2",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "ece7025f13e1641bc6fe1e7d0a3f9ef6fb3725a14c2444651924428288859999",
+      "record_sha256": "37d1e687d42112fed01364b0a4baf23e0cd9d248ec63380f02be75ad45059c3f"
+    },
+    {
+      "id": "E3",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "d37038e03aa65e5685cb20773470c0b7fa9822e7712e67d75ff458c9ce4cb435",
+      "record_sha256": "ee0fd12e89bb25318693632618cadb10e962404dfc5aa829ac4410055e367583"
+    },
+    {
+      "id": "E4",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "625dd5d37da7b8a27081e5248010f5d084e2a4c509982baaca97252223bd49a9",
+      "record_sha256": "c488f1b02c617fdba70865e2c0d1e0828747090fa5a76490c0e63f8576839d43"
+    },
+    {
+      "id": "E5",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "169b9bdc5c180fa1542c44876986ed14c3a0f15afa9d502cbf1672e6e9d89563",
+      "record_sha256": "1677a67b67af22c39d95d2e5095ec38538ea20f70a3004c82c7047dc74adce6a"
+    },
+    {
+      "id": "E6",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "e82830d56a85512355e1c2f012cae8d09a01ef6be1774859a0b3c75674487451",
+      "record_sha256": "faf41c295d34adb5e65e31cd71157dba630bf332fb9c78e6d31f1d3d01d17c33"
+    },
+    {
+      "id": "E7",
+      "status": "live_metadata_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "adcdcdff00ef28742d5a33da0c2bc8d0f034ffe759b5a1da70e4c395190d3041",
+      "record_sha256": "d451c3f8b89778fb13d88a30e66c5da207b02391b7af6d0cf8f3509e5a768c1c"
+    },
+    {
+      "id": "E8",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "b17b02b7e6f305cbcf6ccffc698003ed4266aa8041f71ffcb5bd036819c98e51",
+      "record_sha256": "3bde6d214ce45734dd13c89e97aaf330c2241fb35b6fe728c1a1a4fa5b39ff9b"
+    },
+    {
+      "id": "E9",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "c22422f6cf640b0072957f263ddb81f2d8dbb1318edf7f651cc3bbca029e6275",
+      "record_sha256": "21a3f771916482baaf0c2777e3e45e156129f6a4442a1f78633b9c8bb292c700"
+    },
+    {
+      "id": "E10",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "b9f1335f75e5b9f2f4dec9042a8dc09c92bbd61f8e33b184a16a45379452403a",
+      "record_sha256": "9b251f7eb6d307d2d9840a2e42624d54e29d699a01913c8baca57ed15dd91abb"
+    },
+    {
+      "id": "E11",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "ddf679bfd62baa2303917e63a059520f8b6157d420d3ee98b9a88df5598ba080",
+      "record_sha256": "98039ec22172d647dca6baa7bb2ac8a98d2e7f158ac6c37b4f2f07209449a96b"
+    },
+    {
+      "id": "J1",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+      "record_sha256": "86093c8355e6c64bf904766f86dfda3562c9bb78f3d3c858b0a0efdc49145b5d"
+    },
+    {
+      "id": "J2",
+      "status": "blocked",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    },
+    {
+      "id": "J3",
+      "status": "unclear",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    },
+    {
+      "id": "J4",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "2bfe3fbdf055e729b97ae0ef62bd462bf43b0b16e29cd521d414772b54843f11",
+      "record_sha256": "80864da57e716e0ef732cdcf5bf7955a8fb497e65714c5fd473677c1cc040015"
+    },
+    {
+      "id": "J5",
+      "status": "allowed_not_wired",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    },
+    {
+      "id": "J6",
+      "status": "blocked",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    },
+    {
+      "id": "O1",
+      "status": "live_metadata_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "39e68909d63fa319863500043c1975a3eaa7c3f6ab01e135f3f293103304511c",
+      "record_sha256": "3910b244c9ae011afbcad3a2a376a3a1580e673287d679cf607c47341c451735"
+    },
+    {
+      "id": "O2",
+      "status": "live_local_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "bbb0b8b8b53878c26b490662f541b9c085b4cafb122c733cf3d69d3483663f2b",
+      "record_sha256": "94c55592ef1b6337e356e796e4e0486170eede179ce8635a8af55fb2b249651e"
+    },
+    {
+      "id": "O3",
+      "status": "live_publishable",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "079871bf10f0cd5019593f2f9c0cd05a9e8f45704d5b594e5f14c62f9f66878b",
+      "record_sha256": "4870e3a62b817f66b4861dc17e53d3bad300c43e236ec31c6fe1c0f78a65bf32"
+    },
+    {
+      "id": "O4",
+      "status": "live_local_only",
+      "ok": true,
+      "served_from_cache": false,
+      "payload_sha256": "6432daba0d1f7460a29a7c6948d4f33e3d910026851deb434721e2caf7f3491d",
+      "record_sha256": "2589945d10a44fae33b14a954870b2e9cd89ba8e0541454cd0873bb40d3ac6a2"
+    },
+    {
+      "id": "O5",
+      "status": "needs_key",
+      "ok": false,
+      "served_from_cache": null,
+      "payload_sha256": null,
+      "record_sha256": null
+    }
+  ],
+  "index_sha256": "933a8d712035099c14a4d27dcb91f6de6e0f7d9301a9f22801f6f31dc3eb80c6"
+}

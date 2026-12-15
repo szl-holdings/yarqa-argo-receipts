@@ -1,0 +1,88 @@
+{
+  "id": "J1",
+  "name": "JMA hourly tide - Tokyo (TK), bulk download",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:29Z",
+    "et": "2026-12-15T08:19:29-05:00"
+  },
+  "licence": "Public Data License (Version 1.0), source citation required",
+  "licence_url": "https://www.jma.go.jp/jma/en/copyright.html",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "jma_zip",
+    "url": "https://www.data.jma.go.jp/kaiyou/data/db/tide/sea_lev_var/download/TK.hry.zip",
+    "station": "TK"
+  },
+  "values_published": true,
+  "provider": "Japan Meteorological Agency",
+  "fetch_scope": "observations",
+  "data_status": "latest archived month in the bulk file (hourly, cm)",
+  "conditions": null,
+  "required_attribution": null,
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://www.data.jma.go.jp/kaiyou/data/db/tide/sea_lev_var/download/TK.hry.zip",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/zip",
+      "bytes": 1196158,
+      "sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+      "elapsed_s": 0.24
+    }
+  ],
+  "payload_sha256": "83bb891d1bfbfa7f088aeffa9621eaf6da4a8cf23c770925459ba128292b9cef",
+  "units": {
+    "hourly_values_00_to_23": "cm above the station's observation datum (9999 = missing), per JMA format_download.html"
+  },
+  "identifiers": {
+    "station": "TK",
+    "zip_members": 888,
+    "file_read": "hry202512TK.txt",
+    "last_line_raw": "182198208212209201190185187197210222228230227217199170133101 82 83101128251231TK"
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": "Source: Japan Meteorological Agency website (https://www.data.jma.go.jp/kaiyou/db/tide/sea_lev_var/index_download.php); parsed and truncated by SZL (edited).",
+  "sample": {
+    "columns": [
+      "YYMMDD",
+      "station",
+      "hourly_values_00_to_23"
+    ],
+    "rows": [
+      [
+        "251227",
+        "TK",
+        "161,137,119,115,123,142,166,192,214,229,234,229,215,197,179,166,163,169,182,195,205,210,210,204"
+      ],
+      [
+        "251228",
+        "TK",
+        "192,174,157,145,142,149,165,185,206,222,229,227,216,199,180,164,152,145,144,150,163,178,191,197"
+      ],
+      [
+        "251229",
+        "TK",
+        "193,183,172,163,157,154,158,170,189,209,223,228,224,212,196,179,161,144,132,129,137,154,175,193"
+      ],
+      [
+        "251230",
+        "TK",
+        "204,207,203,195,187,179,175,179,189,203,217,227,229,223,210,194,172,147,121,104,101,113,136,161"
+      ],
+      [
+        "251231",
+        "TK",
+        "182,198,208,212,209,201,190,185,187,197,210,222,228,230,227,217,199,170,133,101,82,83,101,128"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "86093c8355e6c64bf904766f86dfda3562c9bb78f3d3c858b0a0efdc49145b5d"
+}

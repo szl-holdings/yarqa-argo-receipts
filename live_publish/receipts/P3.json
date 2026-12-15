@@ -1,0 +1,53 @@
+{
+  "id": "P3",
+  "name": "PSMSL monthly RLR mean sea level - Charlottetown (station 427)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "No licence statement found; citation requested (Holgate et al. 2013)",
+  "licence_url": "https://psmsl.org/data/obtaining/",
+  "live_fetch": "yes",
+  "redistribute": "unclear",
+  "connector": {
+    "kind": "psmsl",
+    "url": "https://psmsl.org/data/obtaining/rlr.monthly.data/427.rlrdata",
+    "tail": 12
+  },
+  "values_published": false,
+  "provider": "Permanent Service for Mean Sea Level",
+  "fetch_scope": "observations",
+  "data_status": "monthly RLR, PSMSL-checked",
+  "conditions": "Cite PSMSL and Holgate et al. (2013). Values local only.",
+  "required_attribution": null,
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://psmsl.org/data/obtaining/rlr.monthly.data/427.rlrdata",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": null,
+      "bytes": 35802,
+      "sha256": "2643548f3c0c063acdceb1fa05f23ff238cbc21487f994e79ea4646d34430a9b",
+      "elapsed_s": 0.62
+    }
+  ],
+  "payload_sha256": "2643548f3c0c063acdceb1fa05f23ff238cbc21487f994e79ea4646d34430a9b",
+  "units": {
+    "msl_rlr": "mm (Revised Local Reference)"
+  },
+  "identifiers": {
+    "psmsl_id": 427,
+    "station": "Charlottetown"
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "status": "live_local_only",
+  "record_sha256": "fa7cd1b62b80ea2f8937025a87a8d53c59378c6d9d3b350beaca71ed00837931",
+  "values_withheld": "redistribute=unclear: values kept only in local live_cache/ (not publishable)"
+}

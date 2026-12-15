@@ -1,0 +1,309 @@
+{
+  "id": "P2",
+  "name": "Canadian Tide and Water Level Station Inventory (open.canada.ca record)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "Open Government Licence - Canada (inventory); observations fall under the CHS licence (P1)",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "csv",
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/87b08750-4180-4d31-9414-a9470eba9b42/attachments/tide%20and%20water%20level%20station.csv",
+    "bbox": {
+      "lat_col": "LATITUDE",
+      "lon_col": "LONGITUDE",
+      "lat": [
+        45.9,
+        47.1
+      ],
+      "lon": [
+        -64.5,
+        -61.9
+      ]
+    },
+    "keep_cols": [
+      "STATION_NUMBER",
+      "STATION_NAME",
+      "LATITUDE",
+      "LONGITUDE",
+      "STATUS",
+      "MEDS_STATUS",
+      "DATUM_CODE"
+    ],
+    "max_rows": 25
+  },
+  "values_published": true,
+  "provider": "DFO / CHS",
+  "fetch_scope": "station metadata",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/87b08750-4180-4d31-9414-a9470eba9b42/attachments/tide%20and%20water%20level%20station.csv",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 1192668,
+      "sha256": "d9ec2567cbb6f019c4fc35697e98d29f34af2316914cce3b11f4f2b2b23cd7b2",
+      "elapsed_s": 0.47
+    }
+  ],
+  "payload_sha256": "d9ec2567cbb6f019c4fc35697e98d29f34af2316914cce3b11f4f2b2b23cd7b2",
+  "units": {},
+  "identifiers": {
+    "total_rows_after_filter": 55,
+    "metadata_only": false
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "STATION_NUMBER",
+      "STATION_NAME",
+      "LATITUDE",
+      "LONGITUDE",
+      "STATUS",
+      "MEDS_STATUS",
+      "DATUM_CODE"
+    ],
+    "rows": [
+      [
+        "1650",
+        "Souris",
+        "46.35",
+        "-62.25",
+        "TEMPORARY",
+        "TN",
+        ""
+      ],
+      [
+        "1652",
+        "FORTUNE BAY",
+        "46.333333",
+        "-62.35",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1654",
+        "ANNANDALE",
+        "46.266667",
+        "-62.433333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1656",
+        "LAUNCHING POND",
+        "46.216667",
+        "-62.416667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1658",
+        "CARDIGAN",
+        "46.233333",
+        "-62.616667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1660",
+        "Georgetown",
+        "46.183333",
+        "-62.533333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1662",
+        "Montague",
+        "46.166667",
+        "-62.65",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1665",
+        "Graham Pond",
+        "46.1",
+        "-62.45",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1667",
+        "CAHOON WHARF",
+        "46.05",
+        "-62.55",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1668",
+        "MURRAY RIVER",
+        "46.016667",
+        "-62.616667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1669",
+        "MACHONS POINT",
+        "46.016667",
+        "-62.516667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1670",
+        "Murray Harbour",
+        "46.016667",
+        "-62.483333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1675",
+        "BEACH POINT",
+        "46.016667",
+        "-62.483333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1680",
+        "Wood Islands *",
+        "45.95",
+        "-62.75",
+        "TEMPORARY",
+        "TO",
+        ""
+      ],
+      [
+        "1686",
+        "PINETTE",
+        "46.05",
+        "-62.916667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1690",
+        "Point Prim",
+        "46.05",
+        "-63.033333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1706",
+        "NINE MILE CREEK",
+        "46.15",
+        "-63.216667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1710",
+        "Canoe Cove",
+        "46.15",
+        "-63.3",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1715",
+        "Victoria",
+        "46.216667",
+        "-63.5",
+        "TEMPORARY",
+        "TN",
+        ""
+      ],
+      [
+        "1725",
+        "Borden",
+        "46.25",
+        "-63.7",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1735",
+        "Summerside",
+        "46.388",
+        "-63.788",
+        "TEMPORARY",
+        "TN",
+        ""
+      ],
+      [
+        "1778",
+        "AGGERMORE POINT",
+        "45.966667",
+        "-63.883333",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1780",
+        "Tidnish",
+        "46",
+        "-64.016667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1785",
+        "Port Elgin",
+        "46.05",
+        "-64.066667",
+        "PERMANENT",
+        "TN",
+        ""
+      ],
+      [
+        "1790",
+        "Cape Tormentine",
+        "46.133333",
+        "-63.766667",
+        "PERMANENT",
+        "TN",
+        ""
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "10b3e63b1a457ec065967e3769386518f33271e5c562c174d9cfc4935bf422b7"
+}

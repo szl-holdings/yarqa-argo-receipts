@@ -6,3 +6,6 @@ runs/
 logs/
 .pytest_cache/
 *.zip
+live_cache/
+screenshots/
+screenshots-live/

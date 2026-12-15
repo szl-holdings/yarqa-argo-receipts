@@ -1,0 +1,94 @@
+{
+  "id": "O2",
+  "name": "UHSLC Fast Delivery hourly sea level - Ofunato, Japan (uhslc_id 351)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:29Z",
+    "et": "2026-12-15T08:19:29-05:00"
+  },
+  "licence": "ERDDAP default text only ('may be used and redistributed for free but is not intended for legal use'); citation requested",
+  "licence_url": "https://uhslc.soest.hawaii.edu/erddap/info/global_hourly_fast/index.html",
+  "live_fetch": "yes",
+  "redistribute": "unclear",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://uhslc.soest.hawaii.edu/erddap",
+    "dataset": "global_hourly_fast",
+    "window": "1days",
+    "anchor_per_station": true,
+    "fixed_vars": [
+      "time",
+      "sea_level",
+      "quality",
+      "uhslc_id",
+      "station_name",
+      "latitude",
+      "longitude"
+    ],
+    "extra": "&uhslc_id=351"
+  },
+  "values_published": false,
+  "provider": "University of Hawaii Sea Level Center",
+  "fetch_scope": "observations",
+  "data_status": "Fast Delivery (preliminary); station coverage end is as observed 2026-12-15",
+  "conditions": null,
+  "required_attribution": null,
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://uhslc.soest.hawaii.edu/erddap/info/global_hourly_fast/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 12596,
+      "sha256": "9467635c68c7a472c46e0fc5a6fb0a9bfb312ca629477f89d5902782134d3832",
+      "elapsed_s": 0.64
+    },
+    {
+      "url": "https://uhslc.soest.hawaii.edu/erddap/tabledap/global_hourly_fast.csv?time&uhslc_id=351&orderByMax(%22time%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 30,
+      "sha256": "0970442b3e20cd1500b952b081afc10931933f686e08574dc6d48a8ec030e73f",
+      "elapsed_s": 0.7
+    },
+    {
+      "url": "https://uhslc.soest.hawaii.edu/erddap/tabledap/global_hourly_fast.csv?time,sea_level,quality,uhslc_id,station_name,latitude,longitude&time%3E=2026-10-30T14:00:00Z&uhslc_id=351&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 770,
+      "sha256": "272f291cc74e37d801a59202fc7a76bf5f7e704c96b4ddd50e56486f2e7aa49a",
+      "elapsed_s": 0.59
+    }
+  ],
+  "payload_sha256": "bbb0b8b8b53878c26b490662f541b9c085b4cafb122c733cf3d69d3483663f2b",
+  "units": {
+    "time": "UTC",
+    "sea_level": "millimeters",
+    "quality": "",
+    "uhslc_id": "",
+    "station_name": "",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east"
+  },
+  "identifiers": {
+    "erddap": "https://uhslc.soest.hawaii.edu/erddap",
+    "dataset_id": "global_hourly_fast",
+    "title": "UHSLC Fast Delivery Tide Gauge Data (hourly)",
+    "institution": "University of Hawaii Sea Level Center",
+    "time_coverage_end": "2026-12-11T03:00:00Z"
+  },
+  "licence_attribute_at_fetch": "The data may be used and redistributed for free but is not intended\nfor legal use, since it may contain inaccuracies. Neither the data\nContributor, ERD, NOAA, nor the United States Government, nor any\nof their employees or contractors, makes any warranty, express or\nimplied, including warranties of merchantability and fitness for a\nparticular purpose, or assumes any legal liability for the accuracy,\ncompleteness, or usefulness, of this information.",
+  "attribution": null,
+  "status": "live_local_only",
+  "record_sha256": "94c55592ef1b6337e356e796e4e0486170eede179ce8635a8af55fb2b249651e",
+  "values_withheld": "redistribute=unclear: values kept only in local live_cache/ (not publishable)"
+}

@@ -1,0 +1,207 @@
+{
+  "id": "E3",
+  "name": "DFO Maritimes AZMP moored time series",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset": "bio_atlantic_zone_monitoring_program_moored_ctd",
+    "window": "1days"
+  },
+  "values_published": true,
+  "provider": "DFO BIO via CIOOS Atlantic",
+  "fetch_scope": "observations",
+  "data_status": "archive; series ends 2023",
+  "conditions": null,
+  "required_attribution": "Licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/); values truncated/reformatted by SZL (changes made).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/info/bio_atlantic_zone_monitoring_program_moored_ctd/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 18498,
+      "sha256": "f8a00b1542701c8adf4928d01f2abfdebe99e14b988fba548e10294d7208c00f",
+      "elapsed_s": 0.31
+    },
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_moored_ctd.csv?time,latitude,longitude,depth,station,TEMPPR01,PSLTZZ01,PRESPR01&time%3E=max(time)-1days&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 1000,
+      "sha256": "be61051978a1b4e4178db8779f51cc3be1c2132bbb07534b819c7538351e3a0c",
+      "elapsed_s": 0.31
+    }
+  ],
+  "payload_sha256": "d37038e03aa65e5685cb20773470c0b7fa9822e7712e67d75ff458c9ce4cb435",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "depth": "m",
+    "station": "",
+    "TEMPPR01": "degree_C",
+    "PSLTZZ01": "1e-3",
+    "PRESPR01": ""
+  },
+  "identifiers": {
+    "erddap": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset_id": "bio_atlantic_zone_monitoring_program_moored_ctd",
+    "title": "Maritimes Region Atlantic Zone Monitoring Program (AZMP) Moored Time Series Data",
+    "institution": "DFO BIO",
+    "time_coverage_end": "2023-08-27T17:30:59Z"
+  },
+  "licence_attribute_at_fetch": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "station",
+      "TEMPPR01",
+      "PSLTZZ01",
+      "PRESPR01"
+    ],
+    "rows": [
+      [
+        "2023-08-26T17:31:01Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9738",
+        "165.103"
+      ],
+      [
+        "2023-08-26T18:00:59Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9753",
+        "165.17"
+      ],
+      [
+        "2023-08-26T18:31:00Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9755",
+        "165.228"
+      ],
+      [
+        "2023-08-26T19:00:59Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9751",
+        "165.25"
+      ],
+      [
+        "2023-08-26T19:30:59Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9753",
+        "165.259"
+      ],
+      [
+        "2023-08-26T20:01:00Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9759",
+        "165.217"
+      ],
+      [
+        "2023-08-26T20:30:59Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9745",
+        "165.187"
+      ],
+      [
+        "2023-08-26T21:00:59Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9672",
+        "165.102"
+      ],
+      [
+        "2023-08-26T21:31:00Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9671",
+        "165.015"
+      ],
+      [
+        "2023-08-26T22:01:01Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9647",
+        "164.904"
+      ],
+      [
+        "2023-08-26T22:31:01Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9624",
+        "164.799"
+      ],
+      [
+        "2023-08-26T23:01:00Z",
+        "44.25022",
+        "-63.167753",
+        "162.0",
+        "2235.0",
+        "NaN",
+        "34.9618",
+        "164.657"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "ee0fd12e89bb25318693632618cadb10e962404dfc5aa829ac4410055e367583"
+}

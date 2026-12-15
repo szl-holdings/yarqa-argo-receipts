@@ -1,0 +1,133 @@
+{
+  "id": "E7",
+  "name": "BioChem marine discrete data, Gulf of St. Lawrence (IML)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:28Z",
+    "et": "2026-12-15T08:19:28-05:00"
+  },
+  "licence": "Open Government Licence - Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "csv",
+    "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/8d60214b-70a2-44d4-80ae-f4a37326c178/attachments/data_dictionary_dictionnaire_de_donnees.csv",
+    "max_rows": 12,
+    "metadata_only": true
+  },
+  "values_published": true,
+  "provider": "DFO",
+  "fetch_scope": "metadata only (data dictionary)",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://api-proxy.edh-cde.dfo-mpo.gc.ca/catalogue/records/8d60214b-70a2-44d4-80ae-f4a37326c178/attachments/data_dictionary_dictionnaire_de_donnees.csv",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv",
+      "bytes": 7561,
+      "sha256": "adcdcdff00ef28742d5a33da0c2bc8d0f034ffe759b5a1da70e4c395190d3041",
+      "elapsed_s": 0.35
+    }
+  ],
+  "payload_sha256": "adcdcdff00ef28742d5a33da0c2bc8d0f034ffe759b5a1da70e4c395190d3041",
+  "units": {},
+  "identifiers": {
+    "total_rows_after_filter": 32,
+    "metadata_only": true
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "Data dictionary / Dictionnaire de données",
+      "",
+      "",
+      ""
+    ],
+    "rows": [
+      [
+        "Column name",
+        "Description_EN",
+        "Nom de la colonne",
+        "Description_FR"
+      ],
+      [
+        "DISCRETE_SEQ",
+        "Auto generated sequence number. Each row of data has a unique sequence number",
+        "SEQ_DISCRETE",
+        "Numéro séquentiel généré automatiquement. Chaque ligne de données possède un numéro de séquence unique"
+      ],
+      [
+        "CRUISE_ID",
+        "DFO National mission number provided by Marine environmental Data Section (Archive)",
+        "ID_MISSION",
+        "Numéro de mission national du MPO fourni par la Section des données sur le milieu marin (Archives)"
+      ],
+      [
+        "PLATFORM",
+        "Name of the platform on which the survey took place",
+        "PLATEFORME",
+        "Nom de la plateforme sur laquelle le relevé a été réalisée"
+      ],
+      [
+        "LAT",
+        "Start latitude position of sample in decimal degrees and using EPSG:4326 WGS84 as a coordinate reference system",
+        "LAT",
+        "Position de latitude de départ de l’échantillon en degrés décimaux, selon le système de référence EPSG:4326 WGS84"
+      ],
+      [
+        "LON",
+        "Start longitude position of sample in decimal degrees and using EPSG:4326 WGS84 as a coordinate reference system",
+        "LON",
+        "Position de longitude de départ de l’échantillon en degrés décimaux, selon le système de référence ESPG:4326 WGS84"
+      ],
+      [
+        "DATE",
+        "Sampling date. Format YYYY/MM/DD",
+        "DATE",
+        "Date d'échantillonnage. Format AAAA/MM/JJ"
+      ],
+      [
+        "TIME",
+        "Sampling time (UTC). Format HHMM",
+        "HEURE",
+        "Heure de l'échantillonnage (UTC). Format HHMM"
+      ],
+      [
+        "SOUNDING",
+        "Depth of water at site (meters)",
+        "SONDAGE",
+        "Profondeur de l’eau au site (en mètres)"
+      ],
+      [
+        "COLLECTOR_STATION_NAME",
+        "Descritpive name of station",
+        "NOM_STATION_COLLECTEUR",
+        "Nom descriptif de la station"
+      ],
+      [
+        "COLLECTOR_EVENT_ID",
+        "Number assigned to a station during data collection for a given mission",
+        "ID_EVENEMENT_COLLECTEUR",
+        "Numéro attribué à une station lors de la collecte des données pour une mission spécifique"
+      ],
+      [
+        "DEPTH",
+        "Water depth at which the sample was collected relative to water surface (m)",
+        "PROFONDEUR",
+        "Profondeur à laquelle l'échantillon a été prélevé par rapport à la surface de l'eau (m)"
+      ]
+    ]
+  },
+  "status": "live_metadata_only",
+  "record_sha256": "d451c3f8b89778fb13d88a30e66c5da207b02391b7af6d0cf8f3509e5a768c1c"
+}

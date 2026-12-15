@@ -158,3 +158,25 @@ pre{max-height:320px;overflow:auto;background:#05080d;border:1px solid rgba(154,
 @media (max-width:980px){.loopcards,.loopcaps{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.loopcards,.loopcaps{grid-template-columns:1fr}}
 html[data-renderer="2d"] .only3d{display:none} html:not([data-renderer="2d"]) .only2d{display:none}
+
+/* live jack-in panel (additive) */
+.live-panel .tw{max-height:300px;overflow:auto;margin:8px 0}
+.livewrap{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:14px}
+#liveTable{max-height:560px;overflow:auto}
+table.lt{width:100%;border-collapse:collapse;font-size:12px}
+table.lt th{position:sticky;top:0;background:#0d131d;color:var(--g300);text-align:left;font:600 10.5px/1.2 var(--font-mono);letter-spacing:.05em;padding:6px;border-bottom:1px solid rgba(154,167,189,.2)}
+table.lt td{padding:5px 6px;border-bottom:1px solid rgba(154,167,189,.08);vertical-align:top;color:var(--g200)}
+table.lt tr[data-id]{cursor:pointer} table.lt tr[data-id]:hover td{background:rgba(92,196,191,.05)}
+table.lt.small td,table.lt.small th{font-size:11px;padding:3px 5px;white-space:nowrap}
+.lic{font-size:10.5px;color:var(--g400);margin-top:2px}
+.lc{font:700 10px/1 var(--font-mono);padding:3px 6px;border-radius:5px;border:1px solid}
+.lc.ok{color:var(--teal);border-color:rgba(92,196,191,.5)} .lc.no{color:#f0a3a3;border-color:rgba(240,163,163,.5)} .lc.unc{color:var(--gold);border-color:rgba(215,185,107,.5)}
+.st{font:600 10.5px/1.2 var(--font-mono);white-space:nowrap}
+.st-live_publishable,.st-live_metadata_only{color:var(--teal)} .st-live_local_only{color:var(--gold)} .st-blocked{color:#f0a3a3} .st-unclear,.st-needs_key,.st-allowed_not_wired{color:var(--g300)}
+#liveDetail h3{margin:0 0 6px;font-size:14px}
+#liveDetail .warn{border:1px solid rgba(215,185,107,.45);color:var(--gold);padding:6px 8px;border-radius:8px;margin:6px 0;font-size:12px}
+#liveDetail .okb{border:1px solid rgba(92,196,191,.45);color:var(--teal);padding:6px 8px;border-radius:8px;margin:6px 0;font-size:12px}
+#liveDetail .prov{font-size:11.5px;color:var(--g200);display:grid;gap:4px;word-break:break-all}
+#liveDetail .prov ol{margin:4px 0 0 18px;padding:0}
+.dim{color:var(--g400)}
+@media (max-width:900px){.livewrap{grid-template-columns:1fr}}

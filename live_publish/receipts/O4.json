@@ -1,0 +1,62 @@
+{
+  "id": "O4",
+  "name": "IOC Sea Level Station Monitoring Facility - St. John's NL (stjo)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:30Z",
+    "et": "2026-12-15T08:19:30-05:00"
+  },
+  "licence": "IOC SLSMF disclaimer: no commercial use",
+  "licence_url": "https://www.ioc-sealevelmonitoring.org/disclaimer.php",
+  "live_fetch": "yes",
+  "redistribute": "no",
+  "connector": {
+    "kind": "ioc",
+    "code": "stjo",
+    "hours": 6
+  },
+  "values_published": false,
+  "provider": "IOC / VLIZ",
+  "fetch_scope": "observations",
+  "data_status": "raw real-time, not QC'd",
+  "conditions": "Non-commercial use only. Company-owned demos shown externally may not count as non-commercial; local research view only.",
+  "required_attribution": null,
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://www.ioc-sealevelmonitoring.org/service.php?query=data&code=stjo&timestart=2026-12-15T07%3A19&timestop=2026-12-15T13%3A19&format=json",
+      "params": {
+        "query": "data",
+        "code": "stjo",
+        "timestart": "2026-12-15T07:19",
+        "timestop": "2026-12-15T13:19",
+        "format": "json"
+      },
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json",
+      "bytes": 26416,
+      "sha256": "6432daba0d1f7460a29a7c6948d4f33e3d910026851deb434721e2caf7f3491d",
+      "elapsed_s": 0.52
+    }
+  ],
+  "payload_sha256": "6432daba0d1f7460a29a7c6948d4f33e3d910026851deb434721e2caf7f3491d",
+  "units": {
+    "slevel": "m, relative, raw (not QC'd)"
+  },
+  "identifiers": {
+    "ioc_code": "stjo",
+    "window_utc": [
+      "2026-12-15T07:19:00+00:00",
+      "2026-12-15T13:19:00+00:00"
+    ]
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "status": "live_local_only",
+  "record_sha256": "2589945d10a44fae33b14a954870b2e9cd89ba8e0541454cd0873bb40d3ac6a2",
+  "values_withheld": "redistribute=no: values kept only in local live_cache/ (not publishable)"
+}

@@ -1,0 +1,147 @@
+{
+  "id": "E4",
+  "name": "Bedford Basin Monitoring Program bottle samples (AZMP)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "Open Government Licence - Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset": "bio_atlantic_zone_monitoring_program_bottle_bbmp",
+    "window": "7days"
+  },
+  "values_published": true,
+  "provider": "DFO BIO via CIOOS Atlantic",
+  "fetch_scope": "observations",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/info/bio_atlantic_zone_monitoring_program_bottle_bbmp/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 50037,
+      "sha256": "bf136468620a9ff1fe455a10f281f9079897147e409dc5e03a6da3a51efb5dc1",
+      "elapsed_s": 0.46
+    },
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_atlantic_zone_monitoring_program_bottle_bbmp.csv?time,latitude,longitude,depth,station,Chlorophyll_A&time%3E=max(time)-7days&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 535,
+      "sha256": "b6fc9f160aa387c9a3d1fe9f6b6b90f9a224e2e1cd61eea659490ec964070508",
+      "elapsed_s": 0.27
+    }
+  ],
+  "payload_sha256": "625dd5d37da7b8a27081e5248010f5d084e2a4c509982baaca97252223bd49a9",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "depth": "m",
+    "station": "",
+    "Chlorophyll_A": "mg/m3"
+  },
+  "identifiers": {
+    "erddap": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset_id": "bio_atlantic_zone_monitoring_program_bottle_bbmp",
+    "title": "Bedford Basin Monitoring Program (BBMP) Niskin bottle samples, Atlantic Zone Monitoring Program (AZMP), DFO BIO",
+    "institution": "DFO BIO",
+    "time_coverage_end": "2024-12-31T13:19:00Z"
+  },
+  "licence_attribute_at_fetch": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "station",
+      "Chlorophyll_A"
+    ],
+    "rows": [
+      [
+        "2024-12-31T13:19:00Z",
+        "44.69397",
+        "-63.6407",
+        "61.02",
+        "HL_0",
+        "0.06691"
+      ],
+      [
+        "2024-12-31T13:19:00Z",
+        "44.69397",
+        "-63.6407",
+        "61.02",
+        "HL_0",
+        "NaN"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "10.57",
+        "HL_0",
+        "NaN"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "10.57",
+        "HL_0",
+        "0.57326"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "5.48",
+        "HL_0",
+        "NaN"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "5.48",
+        "HL_0",
+        "1.09953"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "1.93",
+        "HL_0",
+        "NaN"
+      ],
+      [
+        "2024-12-31T13:17:00Z",
+        "44.69397",
+        "-63.6407",
+        "1.93",
+        "HL_0",
+        "0.8176"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "c488f1b02c617fdba70865e2c0d1e0828747090fa5a76490c0e63f8576839d43"
+}

@@ -1,0 +1,140 @@
+{
+  "id": "E1",
+  "name": "Argo Canada (MEDS DAC) floats at the Argo GDAC",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:27Z",
+    "et": "2026-12-15T08:19:27-05:00"
+  },
+  "licence": "CC BY 4.0 (Argo DOI 10.17882/42182); OGL-Canada on the portal record",
+  "licence_url": "https://doi.org/10.17882/42182",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "argo_gdac",
+    "dac": "meds"
+  },
+  "values_published": true,
+  "provider": "DFO MEDS / Argo GDAC (Ifremer)",
+  "fetch_scope": "observations",
+  "data_status": "real-time or delayed mode per DATA_MODE; newest-modified file, not necessarily newest observation",
+  "conditions": null,
+  "required_attribution": "These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). Argo GDAC, doi:10.17882/42182, CC BY 4.0.",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://data-argo.ifremer.fr/dac/meds/?C=M;O=D",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 152485,
+      "sha256": "4a7892f0e3d6d1a2b8afd1762390d7bdd6967d644ef8f2b0a1b76c114b8db204",
+      "elapsed_s": 5.39
+    },
+    {
+      "url": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/?C=M;O=D",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 90179,
+      "sha256": "05b36fcbfbb41aa1db21f5b0c7af9e57e1061e8a27e227d84ec1849264f95b85",
+      "elapsed_s": 1.2
+    },
+    {
+      "url": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/R4902578_164.nc",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/x-netcdf",
+      "bytes": 82036,
+      "sha256": "628af461ac0555c87965453f6b8dffe83e725efaaadfe1b3297609ee374ca9d6",
+      "elapsed_s": 0.76
+    }
+  ],
+  "payload_sha256": "8fc2d467b8adb40dd7743c707e1c4e50efb1bae0b9ee6f0ef356bcb801e0a9f1",
+  "units": {
+    "PRES": "decibar",
+    "TEMP": "degree_Celsius",
+    "PSAL": "psu"
+  },
+  "identifiers": {
+    "wmo": "4902578",
+    "cycle": 164,
+    "data_mode": "R",
+    "juld_utc": "2026-12-15T05:05:00Z",
+    "latitude": 47.02312469482422,
+    "longitude": -38.11908721923828,
+    "file": "https://data-argo.ifremer.fr/dac/meds/4902578/profiles/R4902578_164.nc",
+    "n_levels": 568,
+    "dac": "meds",
+    "doi": "10.17882/42182"
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "PRES",
+      "TEMP",
+      "PSAL"
+    ],
+    "rows": [
+      [
+        0.4,
+        14.205,
+        35.909
+      ],
+      [
+        1.1,
+        14.229,
+        35.891
+      ],
+      [
+        2.0,
+        14.231,
+        35.889
+      ],
+      [
+        2.8,
+        14.231,
+        35.889
+      ],
+      [
+        4.1,
+        14.227,
+        35.894
+      ],
+      [
+        4.9,
+        14.23,
+        35.89
+      ],
+      [
+        5.9,
+        14.232,
+        35.89
+      ],
+      [
+        7.1,
+        14.241,
+        35.89
+      ],
+      [
+        8.3,
+        14.242,
+        35.891
+      ],
+      [
+        9.2,
+        14.243,
+        35.89
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "056bd058d6d44217955d88f299643e6bd83e0c405ee83ea6591d427ddba45b18"
+}

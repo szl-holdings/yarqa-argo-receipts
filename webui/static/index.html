@@ -84,9 +84,18 @@
       <pre id="rjson" hidden></pre>
     </div>
   </section>
+  <section class="panel live-panel" id="livePanel">
+    <div class="panel-h"><span class="tag">LIVE</span><h2>Live jack-in · 27 scouted sources, licence-gated</h2>
+      <div class="right"><button class="primary" id="liveAll">Fetch all allowed sources</button></div></div>
+    <div class="chips" id="liveCounts"></div>
+    <div class="livewrap"><div id="liveTable"><div class="empty">loading source registry…</div></div>
+      <div id="liveDetail" class="panel-in"><div class="empty">Click a row for its licence decision, or "view" / "fetch" for a live sample and its provenance.</div></div></div>
+    <div class="note">Additive lane: the Argo receipt above is not read or written here. <b>live fetch</b> and <b>redistribute</b> are separate decisions. Sources marked local only (CHS IWLS, PSMSL, UHSLC, IOC) are displayed on this machine but only their fetch parameters, hashes and receipts go into the publishable tree. Bounded research prototype; not validation, not production, not for navigation.</div>
+  </section>
   <div id="extensions" class="ext" hidden></div>
 </main>
 <footer class="foot" id="foot"></footer>
 <script type="module" src="/static/holo.js"></script>
+<script type="module" src="/static/live.js"></script>
 </body>
 </html>

@@ -1,0 +1,193 @@
+{
+  "id": "E11",
+  "name": "CMAR Coastal Monitoring Program - Halifax County water quality",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:28Z",
+    "et": "2026-12-15T08:19:28-05:00"
+  },
+  "licence": "Nova Scotia Open Government Licence",
+  "licence_url": "https://novascotia.ca/opendata/licence.asp",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset": "x9dy-aai9",
+    "window": "1days"
+  },
+  "values_published": true,
+  "provider": "Centre for Marine Applied Research",
+  "fetch_scope": "observations",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Nova Scotia.",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/info/x9dy-aai9/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 19086,
+      "sha256": "0b3129b4aeb21deb83c0fe4a1d166a859dd203544c4bccfd995277ad80ae0f6b",
+      "elapsed_s": 0.42
+    },
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/x9dy-aai9.csv?time,latitude,longitude,depth,station,temperature,dissolved_oxygen&time%3E=max(time)-1days&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 978,
+      "sha256": "a837795b2f08c5bc441abca43d7e462e285d76a1b46ab5d301898e73f41841db",
+      "elapsed_s": 0.44
+    }
+  ],
+  "payload_sha256": "ddf679bfd62baa2303917e63a059520f8b6157d420d3ee98b9a88df5598ba080",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "depth": "m",
+    "station": "",
+    "temperature": "degrees_Celsius",
+    "dissolved_oxygen": "% saturation"
+  },
+  "identifiers": {
+    "erddap": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset_id": "x9dy-aai9",
+    "title": "Halifax County Water Quality Data",
+    "institution": "Centre for Marine Applied Research (CMAR)",
+    "time_coverage_end": "2025-12-06T13:53:28Z"
+  },
+  "licence_attribute_at_fetch": "Nova Scotia Open Government Licence",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "station",
+      "temperature",
+      "dissolved_oxygen"
+    ],
+    "rows": [
+      [
+        "2025-12-05T13:53:28Z",
+        "44.557716",
+        "-63.95425",
+        "20.0",
+        "Shut-In Island",
+        "6.839",
+        "NaN"
+      ],
+      [
+        "2025-12-05T13:57:53Z",
+        "44.557716",
+        "-63.95425",
+        "10.0",
+        "Shut-In Island",
+        "6.864",
+        "NaN"
+      ],
+      [
+        "2025-12-05T13:58:46Z",
+        "44.557716",
+        "-63.95425",
+        "2.0",
+        "Shut-In Island",
+        "6.763",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:03:26Z",
+        "44.557716",
+        "-63.95425",
+        "15.0",
+        "Shut-In Island",
+        "6.788",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:05:53Z",
+        "44.557716",
+        "-63.95425",
+        "5.0",
+        "Shut-In Island",
+        "6.763",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:08:28Z",
+        "44.557716",
+        "-63.95425",
+        "20.0",
+        "Shut-In Island",
+        "6.839",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:12:53Z",
+        "44.557716",
+        "-63.95425",
+        "10.0",
+        "Shut-In Island",
+        "6.839",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:13:46Z",
+        "44.557716",
+        "-63.95425",
+        "2.0",
+        "Shut-In Island",
+        "6.737",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:18:26Z",
+        "44.557716",
+        "-63.95425",
+        "15.0",
+        "Shut-In Island",
+        "6.763",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:20:53Z",
+        "44.557716",
+        "-63.95425",
+        "5.0",
+        "Shut-In Island",
+        "6.737",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:23:28Z",
+        "44.557716",
+        "-63.95425",
+        "20.0",
+        "Shut-In Island",
+        "6.813",
+        "NaN"
+      ],
+      [
+        "2025-12-05T14:27:53Z",
+        "44.557716",
+        "-63.95425",
+        "10.0",
+        "Shut-In Island",
+        "6.839",
+        "NaN"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "98039ec22172d647dca6baa7bb2ac8a98d2e7f158ac6c37b4f2f07209449a96b"
+}

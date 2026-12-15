@@ -1,0 +1,179 @@
+{
+  "id": "E10",
+  "name": "DFO NAFC Marine Conservation Targets CTD profiles (NL)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:28Z",
+    "et": "2026-12-15T08:19:28-05:00"
+  },
+  "licence": "Open Government Licence - Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset": "nafc_mct_ctd_profiles",
+    "window": "1hours"
+  },
+  "values_published": true,
+  "provider": "DFO NAFC via CIOOS Atlantic",
+  "fetch_scope": "observations",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/info/nafc_mct_ctd_profiles/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 29779,
+      "sha256": "c1135e5d7beec4e9b4ea5393c538ecb997dbb48011510271df2bc274c4dbf150",
+      "elapsed_s": 0.34
+    },
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/nafc_mct_ctd_profiles.csv?time,latitude,longitude,TEMPS901,PSALST01,PRESPR01&time%3E=max(time)-1hours&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 908,
+      "sha256": "d9ffc6c95c4e9608b483d5a80645796608e957e21782bd7e6ff1234555fc5693",
+      "elapsed_s": 0.35
+    }
+  ],
+  "payload_sha256": "b9f1335f75e5b9f2f4dec9042a8dc09c92bbd61f8e33b184a16a45379452403a",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "TEMPS901": "degree_C",
+    "PSALST01": "PSU",
+    "PRESPR01": "dbar"
+  },
+  "identifiers": {
+    "erddap": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset_id": "nafc_mct_ctd_profiles",
+    "title": "Marine Conservation Targets (MCT) - Hydrographic CTD data from Marine Protected Areas (MPA) and Marine Refuges (MR) in the Newfoundland and Labrador region",
+    "institution": "DFO NAFC",
+    "time_coverage_end": "2025-11-17T03:32:00Z"
+  },
+  "licence_attribute_at_fetch": "https://open.canada.ca/en/open-government-licence-canada",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "TEMPS901",
+      "PSALST01",
+      "PRESPR01"
+    ],
+    "rows": [
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.013",
+        "31.7142",
+        "2.268"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0277",
+        "31.7111",
+        "2.486"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0376",
+        "31.7059",
+        "2.708"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0438",
+        "31.7011",
+        "2.935"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0472",
+        "31.6975",
+        "3.163"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0482",
+        "31.695",
+        "3.388"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0474",
+        "31.6931",
+        "3.603"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0451",
+        "31.6917",
+        "3.8"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0414",
+        "31.6911",
+        "3.971"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.037",
+        "31.6908",
+        "4.11"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0329",
+        "31.6906",
+        "4.216"
+      ],
+      [
+        "2025-11-17T03:32:00Z",
+        "49.88766666666667",
+        "-52.964",
+        "4.0298",
+        "31.69",
+        "4.293"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "9b251f7eb6d307d2d9840a2e42624d54e29d699a01913c8baca57ed15dd91abb"
+}

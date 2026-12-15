@@ -285,3 +285,134 @@ def resume_check():
                     "match": b["deterministic_sha256"] == BUNDLE_DATA["deterministic_sha256"]}
     finally:
         _RUN_LOCK.release()
+
+
+# ---------------------------------------------------------------- live data lane (additive)
+# Reads/writes only live_cache/ and live_publish/. Never touches runs/main or the hashed code tree.
+from live import connectors as live_conn  # noqa: E402
+from live import registry as live_reg  # noqa: E402
+
+_LIVE_LOCK = threading.Lock()
+
+# Public-mode licence gate. On a public deployment (Hugging Face Space, or YARQA_PUBLIC=1) the API never serves
+# measured values from sources whose redistribute != "yes": those return provenance, hashes and values_withheld only,
+# and the Space does not fetch them at all. A local install (no SPACE_ID, YARQA_PUBLIC unset) behaves as before.
+import os  # noqa: E402
+
+PUBLIC_MODE = (os.environ.get("YARQA_PUBLIC", "").strip().lower() in {"1", "true", "yes"}
+               or bool(os.environ.get("SPACE_ID")))
+PUBLIC_FETCH_COOLDOWN_S = 120  # public mode: reuse a fresh fetch instead of re-hitting the upstream server
+
+
+def _publishable(sid):
+    return live_reg.BY_ID[sid]["redistribute"] == "yes"
+
+
+def _live_cached(sid):
+    p = live_conn.CACHE / sid / "latest.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _live_published(sid):
+    p = live_conn.PUBLISH / "receipts" / f"{sid}.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def _gate(rec, sid):
+    """Apply the licence gate to a record before it leaves the server."""
+    rec = dict(rec)
+    rec["local_only"] = not _publishable(sid)
+    rec["public_mode"] = PUBLIC_MODE
+    if PUBLIC_MODE and not _publishable(sid):
+        rec = live_conn.publishable_receipt(rec)
+        rec.pop("sample", None)
+        rec["values_withheld"] = (f"redistribute={live_reg.BY_ID[sid]['redistribute']}: this public deployment serves provenance and "
+                                  "hashes only; measured values are shown only on a local install.")
+    return rec
+
+
+@app.get("/api/live/sources")
+def live_sources():
+    out = []
+    for s in live_reg.SOURCES:
+        v = live_reg.public_view(s)
+        c = _live_cached(s["id"]) or _live_published(s["id"])
+        v["last"] = None if not c else {"ok": c.get("ok"), "retrieved": c.get("retrieved"), "served_from_cache": c.get("served_from_cache"),
+                                        "payload_sha256": c.get("payload_sha256")}
+        out.append(v)
+    counts = {}
+    for v in out:
+        counts[v["status"]] = counts.get(v["status"], 0) + 1
+    return {"sources": out, "counts": counts, "argo_receipt_sha256": BUNDLE_DATA["deterministic_sha256"], "public_mode": PUBLIC_MODE,
+            "note": "live_fetch and redistribute are separate decisions; values from sources with redistribute != yes stay local (live_cache/)"
+                    + ("; this public deployment withholds them and serves provenance and hashes only." if PUBLIC_MODE else ".")}
+
+
+@app.get("/api/live/sample/{sid}")
+def live_sample(sid: str):
+    if sid not in live_reg.BY_ID:
+        raise HTTPException(404, "unknown source")
+    c = _live_cached(sid) or _live_published(sid)
+    if not c:
+        raise HTTPException(404, "no live sample cached yet; POST /api/live/fetch/" + sid)
+    return _gate(c, sid)
+
+
+def _recent(rec):
+    try:
+        import calendar
+        t = calendar.timegm(time.strptime(rec["retrieved"]["utc"], "%Y-%m-%dT%H:%M:%SZ"))
+        return rec.get("ok") and not rec.get("served_from_cache") and time.time() - t < PUBLIC_FETCH_COOLDOWN_S
+    except Exception:  # noqa: BLE001
+        return False
+
+
+@app.post("/api/live/fetch/{sid}")
+def live_fetch(sid: str):
+    if sid not in live_reg.BY_ID:
+        raise HTTPException(404, "unknown source")
+    if PUBLIC_MODE:
+        if not _publishable(sid):
+            p = _live_published(sid) or {"id": sid, "name": live_reg.BY_ID[sid]["name"], "ok": False,
+                                         "reason": "not fetched on the public deployment"}
+            p = _gate(p, sid)
+            p["public_fetch"] = "skipped: values from this source are not redistributable; fetch it on a local install"
+            return p
+        c = _live_cached(sid)
+        if c and _recent(c):
+            return _gate(c, sid)
+    return _gate(live_conn.fetch(sid), sid)
+
+
+@app.post("/api/live/fetch_all")
+def live_fetch_all():
+    if not _LIVE_LOCK.acquire(blocking=False):
+        raise HTTPException(409, "a live fetch is already running")
+    try:
+        if not PUBLIC_MODE:
+            recs, summary = live_conn.fetch_all()
+        else:
+            from concurrent.futures import ThreadPoolExecutor
+            ids = [s["id"] for s in live_reg.SOURCES if s["redistribute"] == "yes"]
+            with ThreadPoolExecutor(6) as ex:
+                recs = list(ex.map(lambda i: (lambda c: c if c and _recent(c) else live_conn.fetch(i))(_live_cached(i)), ids))
+            index = [{"id": r["id"], "status": r.get("status"), "ok": r.get("ok"), "served_from_cache": r.get("served_from_cache"),
+                      "payload_sha256": r.get("payload_sha256"), "record_sha256": r.get("record_sha256")} for r in recs]
+            summary = {"public_mode": True, "records": index,
+                       "index_sha256": live_conn.sha256(json.dumps(index, sort_keys=True).encode())}
+            recs += [{"id": s["id"], "skipped": True} for s in live_reg.SOURCES if s["redistribute"] != "yes"]
+        return {"summary": summary, "public_mode": PUBLIC_MODE,
+                "ok": [r["id"] for r in recs if r.get("ok") and not r.get("served_from_cache")],
+                "cache": [r["id"] for r in recs if r.get("served_from_cache")],
+                "failed": [r["id"] for r in recs if r.get("ok") is False and not r.get("skipped")],
+                "skipped": [r["id"] for r in recs if r.get("skipped")]}
+    finally:
+        _LIVE_LOCK.release()
+
+
+@app.get("/api/live/receipt")
+def live_receipt():
+    p = live_conn.PUBLISH / "live_receipt.json"
+    if not p.exists():
+        raise HTTPException(404, "no live receipt yet")
+    return json.loads(p.read_text())

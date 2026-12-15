@@ -1,0 +1,207 @@
+{
+  "id": "E6",
+  "name": "CTD sampling, Gulf of St. Lawrence / Estuary / Saguenay (OGSL)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:28Z",
+    "et": "2026-12-15T08:19:28-05:00"
+  },
+  "licence": "Open Government Licence - Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.ogsl.ca/erddap",
+    "dataset": "mpoSgdoCtdAgg",
+    "window": "1days"
+  },
+  "values_published": true,
+  "provider": "DFO IML via OGSL",
+  "fetch_scope": "observations",
+  "data_status": "contains raw data; use with caution",
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.ogsl.ca/erddap/info/mpoSgdoCtdAgg/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 28510,
+      "sha256": "651e9a57d310b43b109f935c42c85f48a479c36cb03dfb638c666a15e4744a02",
+      "elapsed_s": 0.25
+    },
+    {
+      "url": "https://erddap.ogsl.ca/erddap/tabledap/mpoSgdoCtdAgg.csv?time,latitude,longitude,depth,station,TEMPS901,PSALST01,PRESPR01&time%3E=max(time)-1days&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 1006,
+      "sha256": "693edf2c67786b68303783a49dace7127f0036aee3636a572a783752d883a066",
+      "elapsed_s": 0.13
+    }
+  ],
+  "payload_sha256": "e82830d56a85512355e1c2f012cae8d09a01ef6be1774859a0b3c75674487451",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "depth": "m",
+    "station": "",
+    "TEMPS901": "degree_C",
+    "PSALST01": "PSS-78",
+    "PRESPR01": "dbar"
+  },
+  "identifiers": {
+    "erddap": "https://erddap.ogsl.ca/erddap",
+    "dataset_id": "mpoSgdoCtdAgg",
+    "title": "OMDS-CTD data | SGDO-Données CTD",
+    "institution": "Fisheries and Oceans Canada",
+    "time_coverage_end": "2026-09-24T06:04:57Z"
+  },
+  "licence_attribute_at_fetch": "Open Government Licence - Canada - The data may be used and\n            redistributed for free but is not intended for legal use, since it may contain\n            inaccuracies. Neither the data Contributor, ERD, NOAA, nor the United States Government,\n            nor any of their employees or contractors, makes any warranty, express or\n            implied, including warranties of merchantability and fitness for a\n            particular purpose, or assumes any legal liability for the accuracy,\n            completeness, or usefulness, of this information.",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "depth",
+      "station",
+      "TEMPS901",
+      "PSALST01",
+      "PRESPR01"
+    ],
+    "rows": [
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "2.479",
+        "label112",
+        "13.9797",
+        "28.6953",
+        "2.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "2.975",
+        "label112",
+        "13.9809",
+        "28.6956",
+        "3.0"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "3.471",
+        "label112",
+        "13.9835",
+        "28.6955",
+        "3.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "3.967",
+        "label112",
+        "13.9843",
+        "28.6955",
+        "4.0"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "4.463",
+        "label112",
+        "13.9844",
+        "28.6955",
+        "4.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "4.958",
+        "label112",
+        "13.9858",
+        "28.6954",
+        "5.0"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "5.454",
+        "label112",
+        "13.9858",
+        "28.6953",
+        "5.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "5.95",
+        "label112",
+        "13.9854",
+        "28.6952",
+        "6.0"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "6.446",
+        "label112",
+        "13.9866",
+        "28.6953",
+        "6.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "6.942",
+        "label112",
+        "13.9878",
+        "28.6954",
+        "7.0"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "7.438",
+        "label112",
+        "13.9885",
+        "28.6954",
+        "7.5"
+      ],
+      [
+        "2026-09-23T08:11:48Z",
+        "47.0687",
+        "-63.37601",
+        "7.933",
+        "label112",
+        "13.988",
+        "28.6955",
+        "8.0"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "faf41c295d34adb5e65e31cd71157dba630bf332fb9c78e6d31f1d3d01d17c33"
+}

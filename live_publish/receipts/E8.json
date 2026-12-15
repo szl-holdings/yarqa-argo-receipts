@@ -1,0 +1,193 @@
+{
+  "id": "E8",
+  "name": "Maritimes glider delayed-mode data (LaHave SEA032, Nov 2025)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:28Z",
+    "et": "2026-12-15T08:19:28-05:00"
+  },
+  "licence": "Open Government Licence - Canada",
+  "licence_url": "https://open.canada.ca/en/open-government-licence-canada",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "erddap",
+    "base": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset": "bio_maritimes_glider_LaHaveSEA032_20251125",
+    "window": "1hours"
+  },
+  "values_published": true,
+  "provider": "DFO via CIOOS Atlantic",
+  "fetch_scope": "observations",
+  "data_status": "delayed mode",
+  "conditions": null,
+  "required_attribution": "Contains information licensed under the Open Government Licence - Canada (https://open.canada.ca/en/open-government-licence-canada).",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/info/bio_maritimes_glider_LaHaveSEA032_20251125/index.json",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "application/json;charset=UTF-8",
+      "bytes": 37973,
+      "sha256": "f4e05fc12353f8bba8d12d6ab87350a716e3799cb5c3500de7cae8a748eeab23",
+      "elapsed_s": 0.52
+    },
+    {
+      "url": "https://erddap.cioosatlantic.ca/erddap/tabledap/bio_maritimes_glider_LaHaveSEA032_20251125.csv?time,latitude,longitude,profile_id,TEMP,PSAL,PRES&time%3E=max(time)-1hours&orderByLimit(%2212%22)",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/csv;charset=ISO-8859-1",
+      "bytes": 1143,
+      "sha256": "ee325120bfe6b5eca1584469c4f83ab609f087d5bed0edc9d2c5a663fa67b8d6",
+      "elapsed_s": 0.36
+    }
+  ],
+  "payload_sha256": "b17b02b7e6f305cbcf6ccffc698003ed4266aa8041f71ffcb5bd036819c98e51",
+  "units": {
+    "time": "UTC",
+    "latitude": "degrees_north",
+    "longitude": "degrees_east",
+    "profile_id": "",
+    "TEMP": "degree_C",
+    "PSAL": "PSU",
+    "PRES": "dbar"
+  },
+  "identifiers": {
+    "erddap": "https://erddap.cioosatlantic.ca/erddap",
+    "dataset_id": "bio_maritimes_glider_LaHaveSEA032_20251125",
+    "title": "Maritimes Region Glider Delayed Mode Data LaHave-SEA032 Halifax Line 20251125",
+    "institution": "Bedford Institute of Oceanography",
+    "time_coverage_end": "2025-12-18T12:32:35Z"
+  },
+  "licence_attribute_at_fetch": "Open Government Licence - Canada",
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "time",
+      "latitude",
+      "longitude",
+      "profile_id",
+      "TEMP",
+      "PSAL",
+      "PRES"
+    ],
+    "rows": [
+      [
+        "2025-12-18T11:32:35Z",
+        "44.523933333333325",
+        "-63.407792841983635",
+        "2389",
+        "5.5792",
+        "31.4946",
+        "38.402"
+      ],
+      [
+        "2025-12-18T11:32:36Z",
+        "44.523933333333325",
+        "-63.40779043829302",
+        "2389",
+        "5.5792",
+        "31.4946",
+        "38.4415"
+      ],
+      [
+        "2025-12-18T11:32:37Z",
+        "44.523933333333325",
+        "-63.40778806228348",
+        "2389",
+        "5.5788",
+        "31.4917",
+        "38.4456"
+      ],
+      [
+        "2025-12-18T11:32:38Z",
+        "44.523933333333325",
+        "-63.40778566089952",
+        "2389",
+        "5.5788",
+        "31.4936",
+        "38.3984"
+      ],
+      [
+        "2025-12-18T11:32:39Z",
+        "44.523933333333325",
+        "-63.40778333333333",
+        "2389",
+        "5.5791",
+        "31.4927",
+        "38.2998"
+      ],
+      [
+        "2025-12-18T11:32:40Z",
+        "44.523933333333325",
+        "-63.40777909332028",
+        "2389",
+        "5.5785",
+        "31.4922",
+        "38.1191"
+      ],
+      [
+        "2025-12-18T11:32:41Z",
+        "44.523933333333325",
+        "-63.40777495780095",
+        "2389",
+        "5.5785",
+        "31.4956",
+        "38.0397"
+      ],
+      [
+        "2025-12-18T11:32:42Z",
+        "44.523933333333325",
+        "-63.407770810224456",
+        "2389",
+        "5.5784",
+        "31.4903",
+        "38.0177"
+      ],
+      [
+        "2025-12-18T11:32:43Z",
+        "44.523933333333325",
+        "-63.407766666666674",
+        "2389",
+        "5.5786",
+        "31.496",
+        "38.0584"
+      ],
+      [
+        "2025-12-18T11:32:45Z",
+        "44.523933333333325",
+        "-63.407763906908976",
+        "2389",
+        "5.579",
+        "31.4942",
+        "38.1163"
+      ],
+      [
+        "2025-12-18T11:32:46Z",
+        "44.523933333333325",
+        "-63.40776112282381",
+        "2389",
+        "5.579",
+        "31.4941",
+        "38.1475"
+      ],
+      [
+        "2025-12-18T11:32:47Z",
+        "44.523933333333325",
+        "-63.40775833333299",
+        "2389",
+        "5.5787",
+        "31.4941",
+        "38.135"
+      ]
+    ]
+  },
+  "status": "live_publishable",
+  "record_sha256": "3bde6d214ce45734dd13c89e97aaf330c2241fb35b6fe728c1a1a4fa5b39ff9b"
+}

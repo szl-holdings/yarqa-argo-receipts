@@ -1,0 +1,70 @@
+{
+  "id": "O1",
+  "name": "Argo GDAC monthly snapshot (SEANOE DOI 10.17882/42182)",
+  "retrieved": {
+    "utc": "2026-12-15T13:19:29Z",
+    "et": "2026-12-15T08:19:29-05:00"
+  },
+  "licence": "CC BY 4.0",
+  "licence_url": "https://doi.org/10.17882/42182",
+  "live_fetch": "yes",
+  "redistribute": "yes",
+  "connector": {
+    "kind": "landing",
+    "url": "https://www.seanoe.org/data/00311/42182/",
+    "metadata_only": true
+  },
+  "values_published": true,
+  "provider": "Argo / SEANOE",
+  "fetch_scope": "metadata only (landing page)",
+  "data_status": null,
+  "conditions": null,
+  "required_attribution": "These data were collected and made freely available by the International Argo Program and the national programs that contribute to it (https://argo.ucsd.edu, https://www.ocean-ops.org). Argo GDAC, doi:10.17882/42182, CC BY 4.0.",
+  "terms_check": "Scout pages read 2026-12-15 ~03:00 ET; fresh check 2026-12-15 ~08:30 ET of ERDDAP NC_GLOBAL license fields, open.canada.ca CKAN license_id, tides.gc.ca/en/licence-agreement, tidesandcurrents.noaa.gov/disclaimers.html, ioc-sealevelmonitoring.org/disclaimer.php, jma.go.jp/jma/en/copyright.html. Metadata fields are evidence, not legal review.",
+  "connector_version": "live-lane 0.2 (2026-12-15)",
+  "timezone_note": "retrieved.utc is UTC; retrieved.et is America/New_York with its UTC offset",
+  "ok": true,
+  "served_from_cache": false,
+  "requests": [
+    {
+      "url": "https://www.seanoe.org/data/00311/42182/",
+      "params": {},
+      "raw_query": null,
+      "http_status": 200,
+      "content_type": "text/html;charset=UTF-8",
+      "bytes": 303610,
+      "sha256": "39e68909d63fa319863500043c1975a3eaa7c3f6ab01e135f3f293103304511c",
+      "elapsed_s": 1.53
+    }
+  ],
+  "payload_sha256": "39e68909d63fa319863500043c1975a3eaa7c3f6ab01e135f3f293103304511c",
+  "units": {},
+  "identifiers": {
+    "doi": "10.17882/42182",
+    "metadata_only": true
+  },
+  "licence_attribute_at_fetch": null,
+  "attribution": null,
+  "sample": {
+    "columns": [
+      "field",
+      "value"
+    ],
+    "rows": [
+      [
+        "title",
+        "Argo float data and metadata from Global Data Assembly Centre (Argo GDAC)"
+      ],
+      [
+        "snapshot_dois_listed",
+        5
+      ],
+      [
+        "latest_listed",
+        "10.17882/42182#139383"
+      ]
+    ]
+  },
+  "status": "live_metadata_only",
+  "record_sha256": "3910b244c9ae011afbcad3a2a376a3a1580e673287d679cf607c47341c451735"
+}
