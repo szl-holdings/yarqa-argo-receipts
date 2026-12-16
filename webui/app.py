@@ -1,3 +1,4 @@
+
 """Local web UI for the Argo / YARQA-ATTN CPU demo (FastAPI + holographic static front end).
 
 Run:  python -m uvicorn webui.app:app --host 127.0.0.1 --port 8766
@@ -15,7 +16,7 @@ from pathlib import Path
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from yarqa_demo import pipeline
@@ -56,6 +57,11 @@ def index():
 @app.get("/classic")
 def classic():
     return FileResponse(Path(__file__).parent / "static" / "classic.html")
+
+
+@app.get("/favicon.ico")
+def favicon():
+    return RedirectResponse("/static/brand/szl-orbit-holo.svg")
 
 
 @app.get("/api/meta")
