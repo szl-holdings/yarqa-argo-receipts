@@ -1,3 +1,4 @@
+
 # CPU-only container for a Hugging Face Docker Space (port 7860).
 # Python is pinned to 3.12.10 because the interpreter version is part of the hashed receipt
 # (deterministic.versions); the reference Linux receipt 6a2bf529...2b58 was produced on 3.12.10.
