@@ -1,3 +1,4 @@
+
 // 3D holographic view of the Argo profiles. Geometry is bound only to real data from /api/scene:
 // admitted levels at their recorded pressure, rejected levels in quarantine stacks above the surface
 // (no valid pressure, so never drawn at a depth). Labels are decluttered in screen space every frame.
@@ -89,7 +90,7 @@ export function mount3D(el, scene, ctx) {
   adm.forEach(({ p, l }, i) => { admPos.push(X(p.longitude), Y(l.measurements.PRES.value), Z(p.latitude)); admCol.push(...tempColor(l.measurements.TEMP.value, tlo, thi)); admId.push(i); ids.push(l.doc_id); });
   const admGeo = new THREE.BufferGeometry();
   admGeo.setAttribute("position", new THREE.Float32BufferAttribute(admPos, 3)); admGeo.setAttribute("color", new THREE.Float32BufferAttribute(admCol, 3)); admGeo.setAttribute("aId", new THREE.Float32BufferAttribute(admId, 1));
-  const admPts = new THREE.Points(admGeo, ptsMat(17, 1)); sc.add(admPts);
+  const admPts = new THREE.Points(admGeo, ptsMat(21, 1)); sc.add(admPts);
   // profile curve through the admitted levels (tube, temperature-coloured via vertex colours)
   for (const p of P) if (p.admitted_levels.length > 1) {
     const pts = p.admitted_levels.map((l) => new THREE.Vector3(X(p.longitude), Y(l.measurements.PRES.value), Z(p.latitude)));
@@ -102,7 +103,7 @@ export function mount3D(el, scene, ctx) {
   for (const p of P) p.rejected_levels.forEach((lv, i) => { rejPos.push(X(p.longitude), 0.22 + i * 0.022, Z(p.latitude)); rejCol.push(0.84, 0.3, 0.3); rejId.push(rejMeta.length); rejMeta.push({ p, lv }); });
   const rejGeo = new THREE.BufferGeometry();
   rejGeo.setAttribute("position", new THREE.Float32BufferAttribute(rejPos, 3)); rejGeo.setAttribute("color", new THREE.Float32BufferAttribute(rejCol, 3)); rejGeo.setAttribute("aId", new THREE.Float32BufferAttribute(rejId, 1));
-  const rejPts = new THREE.Points(rejGeo, ptsMat(9, 0.7)); sc.add(rejPts);
+  const rejPts = new THREE.Points(rejGeo, ptsMat(11, 0.7)); sc.add(rejPts);
   // translucent "quarantine" cylinders so rejected stacks read as a different kind of object
   for (const p of P) if (p.rejected) {
     const h = p.rejected * 0.022 + 0.1, cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, h, 20, 1, true),
@@ -153,7 +154,7 @@ export function mount3D(el, scene, ctx) {
   scan.rotation.x = -Math.PI / 2; scan.visible = false; sc.add(scan);
 
   // ---- picking
-  const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.14; const m2 = new THREE.Vector2();
+  const ray = new THREE.Raycaster(); ray.params.Points.threshold = 0.32; const m2 = new THREE.Vector2();
   const tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip);
   function pick(ev) {
     const r = renderer.domElement.getBoundingClientRect(); m2.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
