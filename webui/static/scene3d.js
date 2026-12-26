@@ -1,4 +1,3 @@
-
 // 3D holographic view of the Argo profiles. Geometry is bound only to real data from /api/scene:
 // admitted levels at their recorded pressure, rejected levels in quarantine stacks above the surface
 // (no valid pressure, so never drawn at a depth). Labels are decluttered in screen space every frame.

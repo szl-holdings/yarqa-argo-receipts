@@ -1,0 +1,38 @@
+name: Argo Space parity
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Exercise offline failure cases
+        run: |
+          python3 -m unittest discover -s ops -p 'test_space_sync.py'
+          python3 -m py_compile webui/app.py
+      - name: Check proposed uploads against the live Space
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: python3 ops/space_sync.py --base "$BASE_SHA"
+      - name: Verify deployed source, runtime and Linux receipt
+        if: github.event_name != 'pull_request'
+        run: |
+          for attempt in 1 2 3 4 5 6 7 8 9 10; do
+            if python3 ops/space_sync.py; then exit 0; fi
+            if [ "$GITHUB_EVENT_NAME" != push ]; then break; fi
+            sleep 45
+          done
+          exit 1

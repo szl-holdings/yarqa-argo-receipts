@@ -1,4 +1,3 @@
-
 """Local web UI for the Argo / YARQA-ATTN CPU demo (FastAPI + holographic static front end).
 
 Run:  python -m uvicorn webui.app:app --host 127.0.0.1 --port 8766
