@@ -1,4 +1,19 @@
-# Argo / YARQA-ATTN CPU provenance + retrieval demo
+# Trace an Argo ocean measurement with YARQA-ATTN
+
+[Open the guided demo](https://szlholdings-yarqa-argo-receipts.hf.space/?mode=newcomer&tour=1) · [Developer view](https://szlholdings-yarqa-argo-receipts.hf.space/?mode=developer) · [Download the receipt](https://szlholdings-yarqa-argo-receipts.hf.space/api/receipt/download) · [Check deployment parity](https://github.com/szl-holdings/yarqa-argo-receipts/actions/workflows/space-parity.yml)
+
+Try **salinity at cycle 50 level 12**. Select the result to see its source profile,
+units and quality flags. Then try **temperature at cycle 20 level 0**. The recorded
+quality checks exclude that level, so every method should abstain.
+
+The replay test starts from the same five pinned profiles. The tamper test changes
+a result and recalculates its hash, then checks whether a fresh replay catches it.
+The recovery test stops after the attention stage and verifies that the resumed run
+actually reused all four checkpoints. [See how releases are checked](ops/README.md).
+
+The separate ocean-source panel shows dated observations. Use the timestamp on its
+[collection receipt](https://szlholdings-yarqa-argo-receipts.hf.space/api/live/receipt)
+to judge freshness. A successful replay does not refresh those observations.
 
 **What this is:** a small, CPU-only, reproducible research prototype prepared for a scoping
 discussion with Dr. Lu Yang (Dalhousie / DeepSense), 15 Dec 2026. It shows whether an answer
@@ -85,7 +100,7 @@ positives, MRR 1.0; 2 canals: 4/8; 4 canals: 3/8; 0/5 false accepts on negatives
   source binding is UNAVAILABLE. No GPU, throughput or production claim is made.
 - No student data, credentials or private data are used.
 
-## Running on Windows (verified on BETTERWITHAGE, native Windows 11, Python 3.12.10)
+## Running on Windows (verified on native Windows 11, Python 3.12.10)
 Double-click, in this folder (shortcuts with the same names are on the Desktop):
 - `Run YARQA Demo.bat` - first time: creates `.venv` here and installs the pinned packages (several minutes);
   then full run -> clean replay -> tamper test -> hard kill + resume -> 9 tests -> metrics. Ends with `OVERALL: PASS`.
@@ -93,7 +108,7 @@ Double-click, in this folder (shortcuts with the same names are on the Desktop):
 - `Start YARQA Holo Demo.bat` - starts the local server (minimized window) and opens http://127.0.0.1:8766/ .
 - `Stop YARQA Holo Demo.bat` - stops the server on port 8766 only (the original demo on 8765 is not touched).
 
-Measured on BETTERWITHAGE (Dec 15, 2026): same metrics as Linux; replay match, tamper rejected, kill+resume identical, 9 passed.
+Measured on Windows (Dec 15, 2026): same metrics as Linux; replay match, tamper rejected, kill+resume identical, 9 passed.
 deterministic_sha256 on Windows = 17faab619cc05d04eccb71dffad2649b62fad803695d29bd5fdf97c72957f48b;
 Linux with the identical Python 3.12.10 / torch 2.15.0+cpu / numpy 2.5.5 and identical code tree =
 6a2bf52992f6db3c1845b9487ac4137627f190f255f0e4b89c6b63a0b7bd2b58. The two differ only because the raw float32
