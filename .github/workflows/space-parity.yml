@@ -21,6 +21,7 @@ jobs:
       - name: Exercise offline failure cases
         run: |
           python3 -m unittest discover -s ops -p 'test_space_sync.py'
+          python3 -m unittest discover -s tests -p 'test_webui_recovery.py'
           python3 -m py_compile webui/app.py
       - name: Check proposed uploads against the live Space
         if: github.event_name == 'pull_request'

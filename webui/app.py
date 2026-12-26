@@ -18,6 +18,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
+from webui.recovery import RecoveryError, checked_resume
 from yarqa_demo import pipeline
 from yarqa_demo.attention_scorer import attention_rank
 from yarqa_demo.bm25 import bm25_rank
@@ -136,6 +137,8 @@ def extensions():
 
 @app.get("/api/health")
 def health():
+    if not pipeline.verify_bundle_self(BUNDLE_DATA):
+        raise HTTPException(503, "Recorded receipt failed validation")
     return {"ok": True, "deterministic_sha256": BUNDLE_DATA["deterministic_sha256"]}
 
 
@@ -280,14 +283,10 @@ def resume_check():
             out = Path(td) / "interrupted"
             r = subprocess.run([sys.executable, "-m", "yarqa_demo.pipeline", "run", "--out", str(out), "--data", str(DATA.resolve()),
                                 "--interrupt-after", "attention"], cwd=ROOT, capture_output=True, text=True)
-            ck = sorted(p.name for p in (out / "checkpoints").glob("*.json"))
-            log = []
-            b = pipeline.run(out, DATA, resume=True, log=lambda m, *_: log.append(str(m)))
-            return {"child_returncode": r.returncode, "killed": r.returncode != 0, "checkpoints_before_resume": ck,
-                    "resumed_stages": [l.split()[2] for l in log if l.startswith("[resume]")],
-                    "resumed_deterministic_sha256": b["deterministic_sha256"],
-                    "recorded_deterministic_sha256": BUNDLE_DATA["deterministic_sha256"],
-                    "match": b["deterministic_sha256"] == BUNDLE_DATA["deterministic_sha256"]}
+            try:
+                return checked_resume(r, out, DATA, pipeline, BUNDLE_DATA)
+            except RecoveryError as exc:
+                raise HTTPException(500, str(exc)) from exc
     finally:
         _RUN_LOCK.release()
 
