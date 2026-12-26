@@ -402,8 +402,13 @@ def live_fetch_all():
                 recs = list(ex.map(lambda i: (lambda c: c if c and _recent(c) else live_conn.fetch(i))(_live_cached(i)), ids))
             index = [{"id": r["id"], "status": r.get("status"), "ok": r.get("ok"), "served_from_cache": r.get("served_from_cache"),
                       "payload_sha256": r.get("payload_sha256"), "record_sha256": r.get("record_sha256")} for r in recs]
-            summary = {"public_mode": True, "records": index,
+            # Keep the shipped historical snapshot intact. Publish the last completed
+            # public batch atomically, without raw values, internal URLs or error bodies.
+            _, generated = live_conn._now()
+            summary = {"public_mode": True, "generated": generated, "records": index,
+                       "scope": "latest completed public batch on this server instance",
                        "index_sha256": live_conn.sha256(json.dumps(index, sort_keys=True).encode())}
+            live_conn._write(live_conn.CACHE / "public_batch_receipt.json", summary)
             recs += [{"id": s["id"], "skipped": True} for s in live_reg.SOURCES if s["redistribute"] != "yes"]
         return {"summary": summary, "public_mode": PUBLIC_MODE,
                 "ok": [r["id"] for r in recs if r.get("ok") and not r.get("served_from_cache")],
@@ -419,10 +424,20 @@ def live_fetch_all():
 
 @app.get("/api/live/receipt")
 def live_receipt():
+    recent = live_conn.CACHE / "public_batch_receipt.json"
+    if PUBLIC_MODE and recent.exists():
+        summary = json.loads(recent.read_text(encoding="utf-8"))
+        digest = live_conn.sha256(json.dumps(summary["records"], sort_keys=True).encode())
+        if summary.get("public_mode") is not True or digest != summary.get("index_sha256"):
+            raise HTTPException(503, "Public batch receipt failed validation")
+        return summary
     p = live_conn.PUBLISH / "live_receipt.json"
     if not p.exists():
         raise HTTPException(404, "no live receipt yet")
-    return json.loads(p.read_text())
+    summary = json.loads(p.read_text(encoding="utf-8"))
+    if PUBLIC_MODE:
+        summary["scope"] = "packaged snapshot; no public batch completed on this server instance"
+    return summary
 
 
 
