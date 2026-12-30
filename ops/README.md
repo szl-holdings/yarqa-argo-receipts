@@ -38,3 +38,26 @@ recovery from the last known good Space revision before the verifier can run.
 The reference digest belongs to the pinned Linux CPU demo only. A receipt
 change requires an explicit review of inputs, pipeline and reference results.
 Agreement does not establish the freshness of separately captured live data.
+
+## Offline control-size regression
+
+The main page's buttons, button links, query chips, audience tabs and text input
+share a 44-by-44 CSS-pixel minimum, including desktop and coarse-pointer layouts.
+The control-size check renders the actual page and styles plus representative
+dynamic controls in an isolated browser, with all network requests blocked:
+
+    python ops/check_responsive_controls.py
+
+It requires Python Playwright and its Chromium installation. An existing browser
+binary can be selected explicitly with `--chromium /path/to/chromium`; no server,
+pipeline, model or live ocean-source request is needed. The browser check is
+optional tooling, separate from the pinned CPU demo environment and its tests.
+
+The check covers nine viewport sizes with mouse and touch pointers, visible
+keyboard focus, native disabled behavior, wrapping long labels, and viewport
+containment. Its negative control renders a real 40-pixel button and requires
+rejection. It checks control geometry only: it does not qualify backend actions,
+WebGL, live deployment parity or all accessibility requirements. Scrollable data
+tables, clipped metadata and the separate estate monitor remain independent
+follow-up work; this change does not mark the whole surface responsive or ready
+for production.
