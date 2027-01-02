@@ -43,14 +43,15 @@ main{padding:16px 28px 30px;max-width:1680px;margin:auto;display:flex;flex-direc
 .label3d{position:absolute;font:600 10.5px/1.2 var(--font-mono);color:var(--g200);pointer-events:none;white-space:nowrap;text-shadow:0 0 6px #000;transform:translate(-50%,-50%)}
 .label3d.rej{color:#f0a3a3} .label3d.ok{color:var(--teal)}
 .tip{position:absolute;pointer-events:none;background:rgba(8,11,18,.94);border:1px solid rgba(92,196,191,.4);border-radius:8px;padding:6px 8px;font-size:11.5px;color:var(--g50);display:none;z-index:5;max-width:280px}
-button,.btn{font:600 13px/1 var(--font-body);padding:9px 13px;border-radius:9px;border:1px solid rgba(154,167,189,.3);background:rgba(24,34,50,.9);color:var(--g50);cursor:pointer;text-decoration:none;display:inline-block}
+/* Keep every control usable by touch, keyboard and mouse at every viewport. */
+button,.btn{min-width:44px;min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere;font:600 13px/1 var(--font-body);padding:9px 13px;border-radius:9px;border:1px solid rgba(154,167,189,.3);background:rgba(24,34,50,.9);color:var(--g50);cursor:pointer;text-decoration:none;display:inline-block}
 button:hover,.btn:hover{border-color:var(--teal)}
 button.primary{background:var(--coral);border-color:var(--coral);color:#1a0b07}
 button.primary:hover{filter:brightness(1.07)}
 button.ghost{background:transparent;font-size:11.5px;padding:6px 9px}
 button[disabled]{opacity:.55;cursor:progress}
 .qrow{display:flex;gap:8px}
-input[type=text]{flex:1;min-width:0;padding:10px 12px;border-radius:9px;border:1px solid rgba(154,167,189,.3);background:#070b12;color:var(--g50);font:14px var(--font-body)}
+input[type=text]{flex:1;min-width:44px;min-height:44px;padding:10px 12px;border-radius:9px;border:1px solid rgba(154,167,189,.3);background:#070b12;color:var(--g50);font:14px var(--font-body)}
 .note{color:var(--g300);font-size:12px;margin:8px 0}
 .qchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
 .qchip{font:12px/1.2 var(--font-body);padding:6px 8px;border-radius:8px;border:1px solid rgba(154,167,189,.22);background:rgba(17,23,34,.8);color:var(--g200);cursor:pointer;text-align:left}
@@ -191,7 +192,7 @@ table.lt.small td,table.lt.small th{font-size:11px;padding:3px 5px;white-space:n
 .g-lede{margin:0 0 12px;font-size:15.5px;line-height:1.5;color:var(--g50);max-width:1100px}
 .g-modes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:12px}
 .g-lab{font-size:12px;color:var(--g300);margin-right:4px}
-.g-mode{border-radius:999px;padding:9px 16px;min-height:38px}
+.g-mode{border-radius:999px;padding:9px 16px}
 .g-mode[aria-selected=true]{background:rgba(92,196,191,.16);border-color:var(--teal);color:var(--g50);box-shadow:0 0 14px rgba(92,196,191,.25)}
 .g-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .g-cols>div{background:rgba(8,11,18,.55);border:1px solid rgba(154,167,189,.14);border-radius:10px;padding:10px 12px;min-width:0}
@@ -215,13 +216,11 @@ html[data-audience=developer] .aud{font-family:var(--font-mono);font-size:12px}
 @media (max-width:1200px){.g-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.g-cols{grid-template-columns:1fr}.g-lede{font-size:14.5px}.tour{left:12px;right:12px;bottom:12px;width:auto}
   .panel-h .right{margin-left:0;width:100%;flex-wrap:wrap}.panel-h .right button{flex:1 1 auto}.legend .bar{width:80px}}
-/* touch: every control at least 40px tall (laptop mouse users keep the compact look) */
+/* Extra spacing on touch/small screens; the shared 44px minimum still applies. */
 @media (pointer:coarse),(max-width:980px){
-  button,.btn{min-height:44px;padding:11px 14px}
-  button.ghost{min-height:40px;padding:9px 12px;font-size:12.5px}
-  .qchip{min-height:40px;padding:9px 10px}
-  .g-mode{min-height:44px}
-  input[type=text]{min-height:44px}
+  button,.btn{padding:11px 14px}
+  button.ghost{padding:9px 12px;font-size:12.5px}
+  .qchip{padding:9px 10px}
   .g-apis a{padding:10px 6px;margin:0 4px 4px 0}
 }
 /* phone: drop low-priority 3D axis captions (lat/lon ticks, playback caption) that crowd the depth scale; the legend explains them */
